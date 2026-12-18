@@ -1,0 +1,30 @@
+[PASS] a4_resp_390_layout: overview_overflow_ok=True(scrollW=390) members_overflow_ok=True(scrollW=390) kpis=8 rows=12 charts=10
+[PASS] a4_resp_390_mobile_chrome: bottom_nav=True sidebar_in_view=False hamburger=True (sidebar_box={'x': -264, 'y': 0, 'width': 264, 'height': 900})
+[PASS] a4_resp_430_layout: overview_overflow_ok=True(scrollW=430) members_overflow_ok=True(scrollW=430) kpis=8 rows=12 charts=10
+[PASS] a4_resp_430_mobile_chrome: bottom_nav=True sidebar_in_view=False hamburger=True (sidebar_box={'x': -264, 'y': 0, 'width': 264, 'height': 900})
+[PASS] a4_resp_768_layout: overview_overflow_ok=True(scrollW=768) members_overflow_ok=True(scrollW=768) kpis=8 rows=12 charts=10
+[PASS] a4_resp_768_tablet_chrome: bottom_nav=False sidebar_in_view=False hamburger=True (sidebar_box={'x': -264, 'y': 0, 'width': 264, 'height': 900})
+[PASS] a4_resp_1024_layout: overview_overflow_ok=True(scrollW=1024) members_overflow_ok=True(scrollW=1024) kpis=8 rows=12 charts=10
+[PASS] a4_resp_1024_tablet_chrome: bottom_nav=False sidebar_in_view=False hamburger=True (sidebar_box={'x': -264, 'y': 0, 'width': 264, 'height': 900})
+[PASS] a4_resp_1440_layout: overview_overflow_ok=True(scrollW=1440) members_overflow_ok=True(scrollW=1440) kpis=8 rows=12 charts=10
+[PASS] a4_resp_1440_desktop_chrome: bottom_nav=False sidebar_in_view=True hamburger=False
+[PASS] a4_resp_390_modal_fits: open=True box={'x': 10, 'y': 25.3125, 'width': 370, 'height': 742.71875} create_btn=True
+[PASS] a4_state_404_renders: not_found=True return_btn=True
+[PASS] a4_state_access_denied_768: denied_rendered=True
+[PASS] a4_keyboard_tab_reaches_controls: stops=['a:Overview', 'a:Members\n8', 'a:Membership Plans', 'a:Attendance', 'a:Trainers & Staff', 'a:Classes & Bookin', 'a:Workout Plans', 'a:Personal Trainin']
+[PASS] a4_keyboard_ctrl_k_palette: open=True focus='palette-input' closed_on_esc=True
+[PASS] a4_modal_background_inert: #root inert while modal open=True (background not keyboard-reachable)
+[PASS] a4_keyboard_modal_escape_closes: escape_closes=True
+[PASS] a4_keyboard_modal_focus_contained: initial_focus_inside=True tab_escaped=False shift_tab_escaped=False
+[PASS] a4_modal_focus_restored: focus_on_trigger_after_close=True
+[PASS] a4_keyboard_enter_checkin: enter_triggered=True flash='Welcome aboard!\n\nOmar Siddiqui · checked in at 09:56 PM (man'
+[PASS] a4_unknown_id_feedback_fresh_station: fresh_station_flash='Unknown member\n\nNo member matches “TW-9999”. Check the member ID and t' meta={'role': 'status', 'live': 'polite'}
+[PASS] a4_flash_rapid_sequence_visible: t1='Welcome aboard!\n\nTalia Has' t2='Check-in rejected\n\nMember ' t3='Unknown member\n\nNo member '
+[PASS] a4_a11y_label_association: first_input.labels.length=1 settings={'total': 12, 'labeled': 12} (all controls must be programmatically associated — WCAG 1.3.1/3.3.2)
+[PASS] a4_labels_major_forms_unique_ids: member_modal={'total': 15, 'labeled': 15} duplicate_ids=[]
+[PASS] a4_reduced_motion_neuters_animations: reduce_durations='1e-06s / 1e-06s' normal='0s / 0.3s' reduce_ms=0.001
+[PASS] a4_runtime_warnings_zero: warnings_total=40 rr_future_flag_advisories=40 unexpected=[]
+[PASS] a4_console_errors_zero: errors=[]
+[PASS] a4_time_column_business_zone_paired: crafted_rows=1 business_date=True business_time_1230AM=True browser_time_leaked=False (date and time must both come from the configured gym zone)
+
+==== 28/28 checks passed ====

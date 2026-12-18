@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "prod_bundle_boots": {
+      "status": "PASS",
+      "evidence": "http=200 bundle=assets/index-O5iMYAYi.js referenced=True role_pill=True kpis=8"
+    },
+    "prod_spa_route_and_seed": {
+      "status": "PASS",
+      "evidence": "rows=12 members=68"
+    },
+    "prod_plans_guard": {
+      "status": "PASS",
+      "evidence": "owner_loads=True receptionist_denied=True"
+    },
+    "prod_portal_identity_persist": {
+      "status": "PASS",
+      "evidence": "login=True home=True after_refresh=True"
+    },
+    "prod_fix5_quota_contract": {
+      "status": "PASS",
+      "evidence": "error_toast=True storage_unchanged=True form_reverted=True"
+    },
+    "prod_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

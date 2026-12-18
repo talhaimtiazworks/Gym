@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "eq_kpis_match_recompute": {
+      "status": "PASS",
+      "evidence": "Total assets 28/28; In service 23/23; Maintenance due 12/12 (overdue or within 14d); Asset value \u20a85723000/\u20a85723000; retired foot matches=True (retired=0, under maintenance=5)"
+    },
+    "plans_kpis_match_recompute": {
+      "status": "PASS",
+      "evidence": "Active plans 8/8; Active subscriptions 57/57; Renewals tracked 60/60 (subs carrying renewedFromId)"
+    },
+    "mod_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

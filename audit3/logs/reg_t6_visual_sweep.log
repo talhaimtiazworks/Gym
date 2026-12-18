@@ -1,0 +1,19 @@
+[PASS] vis_no_h_overflow_390: 14 modules @ 390x844; overflowing=none
+[PASS] vis_mobile_bottom_nav: visible=True, items=5, item heights=[49, 49, 49, 49, 49] (min 44px touch target)
+[PASS] vis_mobile_drawer_nav: drawer opened=True, overlay=True, navigated to members=True, auto-closed=True
+[PASS] vis_mobile_banner: banner visible=True; .hide-sm content displayed=False (FC2 hides banner copy/quick-actions on mobile)
+[PASS] vis_mobile_modal_fits_and_validation: modal box={'x': 10, 'y': 25, 'width': 370, 'height': 743}, viewport=390x844, fits=True; field errors shown on empty submit=6
+[PASS] vis_empty_state_search: rows after gibberish search=0; message='No members match these filters'
+[PASS] vis_notification_panel: notif panel opens at 390=True
+[PASS] vis_no_h_overflow_430: 14 modules @ 430x932; overflowing=none
+[PASS] vis_no_h_overflow_768: 14 modules @ 768x1024; overflowing=none
+[PASS] vis_chrome_768: bottom-nav visible=False (expect False >720px), sidebar visible=True
+[PASS] vis_no_h_overflow_1024: 14 modules @ 1024x768; overflowing=none
+[PASS] vis_chrome_1024: bottom-nav visible=False (expect False >720px), sidebar visible=True
+[PASS] vis_no_h_overflow_1440: 14 modules @ 1440x900; overflowing=none
+[PASS] vis_chrome_1440: bottom-nav visible=False (expect False >720px), sidebar visible=True
+[PASS] vis_page_transition_hook: .route-fade wrapper present on route change=True
+[PASS] vis_console_errors_zero: errors across 5x14 loads=[]
+screenshots: 75 files in /home/user/tw-fitness-management/.screenshots/audit2
+
+==== 16/16 checks passed ====

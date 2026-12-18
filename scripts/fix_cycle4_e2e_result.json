@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "name": "f4_plans_owner_nav_route",
+      "status": "PASS",
+      "evidence": "role=None (None=owner default), nav=True, create button=True, url=http://localhost:5173/plans"
+    },
+    {
+      "name": "f4_plans_manager_allowed",
+      "status": "PASS",
+      "evidence": "nav=True, create button=True, role=manager"
+    },
+    {
+      "name": "f4_plans_receptionist_denied",
+      "status": "PASS",
+      "evidence": "nav hidden=True, denied view=True, no create button=True"
+    },
+    {
+      "name": "f4_plans_refresh_denied_stays",
+      "status": "PASS",
+      "evidence": "denied after refresh=True, back nav works=True"
+    },
+    {
+      "name": "f4_plans_trainer_denied",
+      "status": "PASS",
+      "evidence": "nav hidden=True, denied view=True"
+    },
+    {
+      "name": "f4_plans_member_redirect",
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal (member never reaches /plans)"
+    },
+    {
+      "name": "f4_back_to_owner_setup",
+      "status": "PASS",
+      "evidence": "role=owner, url=http://localhost:5173/overview"
+    },
+    {
+      "name": "f4_cancel_booked_waitlist_mix",
+      "status": "PASS",
+      "evidence": "detail=True, confirm copy mentions waitlist=True, class=cancelled, bookings={'booked': 0, 'waitlist': 0, 'cancelled': 4, 'attended': 1, 'no-show': 1}"
+    },
+    {
+      "name": "f4_cancel_no_bookings",
+      "status": "PASS",
+      "evidence": "empty class status=cancelled"
+    },
+    {
+      "name": "f4_cancel_history_preserved",
+      "status": "PASS",
+      "evidence": "attendance 1069\u21921069, crafted row kept=True, attended/no-show rows kept=True"
+    },
+    {
+      "name": "f4_cancel_refresh_no_stale",
+      "status": "PASS",
+      "evidence": "stale active bookings on cancelled classes=0, cancelled class still on schedule (not deleted)=True"
+    },
+    {
+      "name": "f4_cancel_counts_unchanged",
+      "status": "PASS",
+      "evidence": "week grid days 7\u21927, attendance rows 1069\u21921069"
+    },
+    {
+      "name": "f4_portal_member_persists_refresh",
+      "status": "PASS",
+      "evidence": "auto-selected=mem_001, name on home=True"
+    },
+    {
+      "name": "f4_portal_refresh_restores_identity",
+      "status": "PASS",
+      "evidence": "after refresh role=member, key=mem_001, still member home=True"
+    },
+    {
+      "name": "f4_portal_navigation_keeps_identity",
+      "status": "PASS",
+      "evidence": "key=mem_001, name visible=True"
+    },
+    {
+      "name": "f4_portal_exit_clears_selection",
+      "status": "PASS",
+      "evidence": "role=owner, key after exit=None, url=http://localhost:5173/overview"
+    },
+    {
+      "name": "f4_portal_deep_link_selects",
+      "status": "PASS",
+      "evidence": "role=member, key=mem_002, name=True, param stripped=True"
+    },
+    {
+      "name": "f4_portal_url_cannot_switch_member",
+      "status": "PASS",
+      "evidence": "valid-other id ignored=True, invalid id ignored=True"
+    },
+    {
+      "name": "f4_portal_deep_link_invalid_login",
+      "status": "PASS",
+      "evidence": "login fallback=True, key=None, param stripped=True"
+    },
+    {
+      "name": "f4_portal_switch_member",
+      "status": "PASS",
+      "evidence": "switched key=mem_002, picked='TH', showing picked member=True"
+    },
+    {
+      "name": "f4_portal_stale_id_safe",
+      "status": "PASS",
+      "evidence": "stale id dropped \u2192 login=True, key cleared=None"
+    },
+    {
+      "name": "f4_tz_settings_change_persist",
+      "status": "PASS",
+      "evidence": "default=Asia/Karachi, save toast=True, persisted after reload=America/New_York"
+    },
+    {
+      "name": "f4_tz_invalid_setting_fallback",
+      "status": "PASS",
+      "evidence": "app booted with invalid zone=True, new console errors=[]"
+    },
+    {
+      "name": "f4_tz_configured_beats_browser",
+      "status": "PASS",
+      "evidence": "browser=America/New_York configured=Asia/Karachi; UI=23, business-zone expected=23, UTC-slice count=26, discriminated from UTC bucketing=True, boundary=2026-12-14T19:30:00.000Z"
+    },
+    {
+      "name": "f4_tz_attendance_surface",
+      "status": "PASS",
+      "evidence": "Attendance 'Today' KPI=23, business-zone expected=23"
+    },
+    {
+      "name": "f4_tz_ny_context_console_clean",
+      "status": "PASS",
+      "evidence": "errors=[]"
+    },
+    {
+      "name": "f4_tz_restored_default",
+      "status": "PASS",
+      "evidence": "time zone after restore=Asia/Karachi"
+    },
+    {
+      "name": "f4_write_success_normal",
+      "status": "PASS",
+      "evidence": "success toast=True, persisted=True"
+    },
+    {
+      "name": "f4_quota_settings_rejected",
+      "status": "PASS",
+      "evidence": "error toast=True, success suppressed=True, ui='FC4 Save OK', storage unchanged=True, after refresh still previous=True"
+    },
+    {
+      "name": "f4_quota_payment_rejected",
+      "status": "PASS",
+      "evidence": "error toast=True, success suppressed=True, modal open=True, payments 250\u2192250"
+    },
+    {
+      "name": "f4_quota_member_rejected",
+      "status": "PASS",
+      "evidence": "error toast=True, success suppressed=True, modal open=True, stored firstName unchanged=True"
+    },
+    {
+      "name": "f4_generic_error_rejected",
+      "status": "PASS",
+      "evidence": "error toast=True, success suppressed=True, storage unchanged=True"
+    },
+    {
+      "name": "f4_write_recovery_after_unpatch",
+      "status": "PASS",
+      "evidence": "success toast after recovery=True, persisted=True"
+    },
+    {
+      "name": "f4_export_available_after_failure",
+      "status": "PASS",
+      "evidence": "export button visible=True, download started=True"
+    },
+    {
+      "name": "f4_quota_console_error_logged",
+      "status": "PASS",
+      "evidence": "console has write-failure log=True"
+    },
+    {
+      "name": "f4_seed_deterministic_reload",
+      "status": "PASS",
+      "evidence": "members=68/68, ids identical across fresh seeds=True"
+    },
+    {
+      "name": "f4_console_errors_zero",
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  ],
+  "failures": []
+}

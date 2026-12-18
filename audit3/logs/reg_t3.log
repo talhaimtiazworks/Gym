@@ -1,0 +1,20 @@
+[PASS] tr_create_trainer: trainers 8→9, created=True, status=active, phone=0300-1234567
+[PASS] tr_edit_trainer_persists_refresh: db phone=0300-9999888, ui card shows=True
+[PASS] tr_create_staff: staff 7→8, created=True
+[PASS] tr_classes_this_week_kpi: Trainers KPI Classes this week=37, db non-archived Mon-Sun=37
+[PASS] tr_workload_matches_recompute: trainer=Bilal Ahmed card workload=14% expected=14% (PT 285min / 2016min heuristic capacity)
+[PASS] cl_create_class: classes 200→201, fields={'date': '2026-12-17', 'start': '10:00', 'capacity': 1, 'trainerId': 'tr_01', 'status': 'scheduled'}
+[PASS] cl_capacity_and_waitlist: A=booked B=waitlist; detail has 1/1=True; waitlist badge=True
+[PASS] cl_cancel_booking_auto_promotes_waitlist: after removing A: A booking exists=False (removed entirely by design), B=booked (expect booked via auto-promotion)
+[PASS] cl_mark_attended: B status=attended
+[PASS] cl_cancel_class_cascades_bookings: class status=cancelled, booking statuses=['attended'] (design: booked→cancelled, attended history preserved — confirm message states this; code note: waitlist rows are NOT flipped by cancelClass — none present in this test)
+[PASS] cl_week_count_and_boundaries: header=39 db Mon-Sun scheduled=39 (sunday included=True; next-Mon class exists=True; archived exists=True)
+[PASS] cl_archived_class_excluded: archived class rendered in calendar=False
+[PASS] cl_next_monday_excluded_from_week_count: next Monday 2026-12-21 outside window 2026-12-14..2026-12-20; header=39 recomputed=39
+[PASS] pt_create_session: PT 143→144, created={'date': '2026-12-18', 'start': '10:00', 'end': '11:00', 'status': 'scheduled'}
+[PASS] pt_trainer_conflict_blocked: PT count after overlap attempt=144 (expect 144), toast='Scheduling conflict\nTrainer already booked 10:00 AM–11:00 AM with Omar Siddiqui on this date.'
+[PASS] pt_week_count_consistency: KPI This week=28 db Mon-Sun non-cancelled=28; Completed=52 db=52
+[PASS] cl_weekly_count_consistency: header occurrences=1 value=['39']; db any-status=39, db scheduled-only=31 (cancelled class in window is counted by the header — documented semantics; Trainers/PT share weekStartOf/weekEndOf)
+[PASS] cl_console_errors_zero: errors=[]
+
+==== 18/18 checks passed ====

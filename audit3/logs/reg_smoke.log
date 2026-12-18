@@ -1,0 +1,47 @@
+{
+  "routes": {
+    "/overview": "OK",
+    "/members": "OK",
+    "/plans": "OK",
+    "/attendance": "OK",
+    "/trainers": "OK",
+    "/classes": "OK",
+    "/workouts": "OK",
+    "/pt": "OK",
+    "/equipment": "OK",
+    "/payments": "OK",
+    "/expenses": "OK",
+    "/reports": "OK",
+    "/settings": "OK",
+    "/portal": "OK"
+  },
+  "workflows": {
+    "create_member": "OK",
+    "persistence_after_reload": "OK",
+    "edit_member": "OK",
+    "check_in": "OK",
+    "duplicate_checkin_blocked": "OK",
+    "check_out": "OK",
+    "record_payment": "OK",
+    "book_member_into_class": "OK",
+    "global_search": "OK",
+    "back_forward": "OK",
+    "deep_link_refresh": "OK",
+    "role_switch_trainer": "OK",
+    "portal_login": "OK"
+  },
+  "console_errors": [],
+  "responsive": {
+    "/overview": "OK",
+    "/members": "OK",
+    "/attendance": "OK",
+    "/payments": "OK",
+    "mobile_menu": "OK"
+  },
+  "active_member": {
+    "id": "mem_001",
+    "memberId": "TW-0101",
+    "name": "Omar Siddiqui"
+  },
+  "console_error_count": 0
+}

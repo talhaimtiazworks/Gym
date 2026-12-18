@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "demo_dashboard_first_impression": {
+      "status": "PASS",
+      "evidence": "heading='Welcome back, Talha \ud83d\udc4b', KPI cards=8, charts=16, quick actions found=['add member', 'new member', 'record payment'], no NaN/undefined=[True]"
+    },
+    "demo_kpi_explanations": {
+      "status": "PASS",
+      "evidence": "8/8 KPI cards carry a third-line explanation (kpi-foot) e.g. 'Total Members\\n68\\n\u2014\\n49 active right now'"
+    },
+    "demo_nav_discoverability": {
+      "status": "PASS",
+      "evidence": "14 nav links: ['Overview', 'Members\\n8', 'Membership Plans', 'Attendance', 'Trainers & Staff', 'Classes & Bookings', 'Workout Plans', 'Personal Training', 'Equipment\\n5', 'Payments\\n19', 'Expenses', 'Reports', 'Member Portal', 'Settings']; Member Portal link=True"
+    },
+    "demo_data_believable": {
+      "status": "PASS",
+      "evidence": "members=68, placeholder names=[], scheduled classes upcoming=117, expenses=50, equipment=28, open invoices=20, attendance within 120d=1068/1068"
+    },
+    "demo_no_unfinished_markers": {
+      "status": "PASS",
+      "evidence": "scanned 12 modules; hits=none"
+    },
+    "demo_workflow_record_payment": {
+      "status": "PASS",
+      "evidence": "search\u2192profile=True; payments tab has Record Payment=True; payment modal amount field=True; invoice linked via 'Apply to invoice'=True; invoice amountPaid 1800\u21922300 (outstanding was \u20a81700); toast='Payment recorded\\n\u20a8500 \u00b7 Omar Siddiqui'"
+    },
+    "demo_mode_transparency": {
+      "status": "PASS",
+      "evidence": "banner='DEMO MODE\\n\u00b7\\nFictional sample data \u2014 every record is generated for demonstration only.\\nReset demo'; role pill='Owner\\nDEMO'; portal login explains demo sign-in=True"
+    },
+    "demo_portal_feel": {
+      "status": "PASS",
+      "evidence": "portal sections present=['membership', 'payments', 'upcoming', 'visits', 'workout']; exit control (labelled demo)=True"
+    },
+    "demo_reports_interpretability": {
+      "status": "PASS",
+      "evidence": "report tabs=['Member Growth', 'Expirations', 'Membership Distribution', 'Attendance', 'Class Participation', 'Trainer Performance', 'Revenue', 'Expenses', 'Profitability', 'Outstanding Payments']; range control/date context visible=True"
+    },
+    "demo_settings_discoverability": {
+      "status": "PASS",
+      "evidence": "settings sections=['Business Profile', 'Preferences', 'Users & Roles', 'Data Management', 'About']"
+    },
+    "demo_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

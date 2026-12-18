@@ -1,0 +1,5 @@
+[PASS] eq_kpis_match_recompute: Total assets 28/28; In service 23/23; Maintenance due 12/12 (overdue or within 14d); Asset value ₨5723000/₨5723000; retired foot matches=True (retired=0, under maintenance=5)
+[PASS] plans_kpis_match_recompute: Active plans 8/8; Active subscriptions 57/57; Renewals tracked 60/60 (subs carrying renewedFromId)
+[PASS] mod_console_errors_zero: errors=[]
+
+==== 3/3 checks passed ====

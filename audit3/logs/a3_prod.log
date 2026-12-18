@@ -1,0 +1,8 @@
+[PASS] prod_bundle_boots: http=200 bundle=assets/index-O5iMYAYi.js referenced=True role_pill=True kpis=8
+[PASS] prod_spa_route_and_seed: rows=12 members=68
+[PASS] prod_plans_guard: owner_loads=True receptionist_denied=True
+[PASS] prod_portal_identity_persist: login=True home=True after_refresh=True
+[PASS] prod_fix5_quota_contract: error_toast=True storage_unchanged=True form_reverted=True
+[PASS] prod_console_errors_zero: errors=[]
+
+==== 6/6 checks passed ====

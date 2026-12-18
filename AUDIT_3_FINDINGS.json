@@ -1,0 +1,138 @@
+{
+  "audit": "Independent QA Audit 3 — Final Demo Release Certification",
+  "date": "2026-12-15",
+  "auditor": "independent QA audit (no source modifications; integrity verified)",
+  "target": "TW Fitness Management — final FC4 build (src + dist bundle index-Dje-ke_c.js)",
+  "summary": {
+    "new_suite_checks": 96,
+    "new_suite_passed": 93,
+    "new_suite_failed": 3,
+    "findings_total": 5,
+    "findings_by_severity": { "P0": 0, "P1": 0, "P2": 0, "P3": 5 },
+    "regression": "tsc 0 errors; vitest 84/84; e2e FC1 61/61, FC2 20/20, FC3 9/9, FC4 37/37; node suites calcs/scenarios/permissions/smoke/workflows all green (smoke+workflows console_error_count 0); audit2 t1 23/23, t3 18/18, t4 17/17, t5 13/13, t6 16/16, t7 11/11, t8 3/3; t2 22/22 on final canonical run but FAILED 3 earlier runs today at at_invalid_member_id_rejected (flaky, root cause = F-A3-004)",
+    "source_integrity": "62/62 audited source+config files byte-identical between audit start and audit end (sha256 manifest diff empty)",
+    "screenshots": 32,
+    "verdict": "READY WITH CONDITIONS"
+  },
+  "findings": [
+    {
+      "id": "F-A3-001",
+      "severity": "P3",
+      "title": "Modal focus not moved into dialog and not contained (Tab escapes modal)",
+      "component": "src/components/ui.tsx — Modal",
+      "description": "Opening a dialog does not move initial focus into it, and Tab/Shift+Tab are not trapped inside the dialog; focus continues into the background page while the modal is open. Escape correctly closes the dialog (verified).",
+      "reproduction": [
+        "1. Open the app at any viewport, go to Members, click Add member (or any modal trigger).",
+        "2. Press Tab repeatedly.",
+        "3. Observe: focus leaves the modal and reaches background controls; on open, focus is not placed on the first field."
+      ],
+      "expected": "Focus moves to the first interactive element inside the dialog on open and is contained while open (WCAG 2.4.3 / 2.1.2).",
+      "actual": "No initial-focus management and no focus trap; Tab escapes the dialog. Escape closes correctly.",
+      "evidence": [
+        "audit3/results/a3_responsive_a11y.json → a4_keyboard_modal_focus_contained (FAIL)",
+        "screenshot: .screenshots/audit3/a4_vp390_member_modal.png"
+      ],
+      "impact": "Keyboard-only users can interact with obscured background content while a dialog is open. Demo impact low (Escape works); must be fixed for any external/accessibility-sensitive showing.",
+      "recommendation": "On open: focus first focusable element (or the dialog itself); trap Tab/Shift+Tab within the dialog; restore focus to the trigger on close.",
+      "status": "reported_not_fixed"
+    },
+    {
+      "id": "F-A3-002",
+      "severity": "P3",
+      "title": "Form field labels are not programmatically associated with inputs",
+      "component": "src/components/ui.tsx — Field",
+      "description": "The Field component renders a visible <label> as a sibling of the <input> without a `for`/`id` (or wrapping) association. Probing inputs shows input.labels.length === 0 across forms.",
+      "reproduction": [
+        "1. Open any form (e.g., Add member).",
+        "2. In DevTools console: document.querySelector('.modal input').labels.length",
+        "3. Result: 0 — the visible label is not associated with the control."
+      ],
+      "expected": "Every input has an associated label (WCAG 1.3.1, 3.3.2, 4.1.2); clicking the label focuses the input.",
+      "actual": "labels.length = 0; screen readers do not announce the visible label for the field.",
+      "evidence": ["audit3/results/a3_responsive_a11y.json → a4_a11y_label_association (FAIL)"],
+      "impact": "Accessibility defect; visual/functional behavior otherwise unaffected. Demo impact low; fix before external demonstrations or publish as known issue.",
+      "recommendation": "Generate a unique id per Field and set htmlFor on the label (or wrap input inside label).",
+      "status": "reported_not_fixed"
+    },
+    {
+      "id": "F-A3-003",
+      "severity": "P3",
+      "title": "Visit-history rows can pair a business-zone date with a browser-zone time",
+      "component": "src/pages/MemberProfile.tsx — visits table time column",
+      "description": "The visits table shows the business date (e.g., 'Dec 15, 2026') from the gym timezone but renders the time-of-day in the browser's local timezone. When the browser timezone differs from the gym zone, a visit near midnight shows a date from one zone and a time from another (e.g., business date Dec 15 with browser-local 02:30 PM for an event at Dec 15 00:30 +05:00 viewed from America/New_York).",
+      "reproduction": [
+        "1. Run the browser with timezone America/New_York (Playwright: timezone_id='America/New_York').",
+        "2. Craft/observe a visit at 2026-12-15T00:30:00+05:00 (gym zone).",
+        "3. Open that member's profile visits table.",
+        "4. Row shows date 'Dec 15, 2026' (business zone) with time '02:30 PM' (browser zone) — inconsistent pairing."
+      ],
+      "expected": "Date and time in the same zone (either both business zone or both browser zone), or an explicit zone label.",
+      "actual": "Mixed-zone row (date = business zone, time = browser zone) when browser zone ≠ gym zone.",
+      "evidence": [
+        "audit3/results/a3_responsive_a11y.json → a4_time_column_business_zone_paired (FAIL)",
+        "screenshot: .screenshots/audit3/a4_tz_time_mix.png"
+      ],
+      "impact": "Cosmetic only; membership/attendance state and business-date logic are correct (timezone unit suite 84/84 green).",
+      "recommendation": "Render both date and time from the same formatter/zone (prefer business zone with a tz label).",
+      "status": "reported_not_fixed"
+    },
+    {
+      "id": "F-A3-004",
+      "severity": "P3",
+      "title": "Station visit-flash auto-clear timer is never cancelled — a stale timer wipes a newer flash early",
+      "component": "src/pages/Attendance.tsx — showFlash (set + setTimeout4200ms, no clearTimeout)",
+      "description": "showFlash() sets flash state and schedules window.setTimeout(() => setFlash(null), 4200) without clearing a previous pending timer. When two flashes occur within 4.2s, the FIRST flash's timer fires at its original deadline and clears the SECOND flash before the second flash's own 4.2s deadline — the newer message disappears up to ~4s early (in the live repro, flash2 vanished at T0+4600 although its own timer was due ~T0+5100).",
+      "reproduction": [
+        "1. Open /attendance with a member check-inable twice (any member with no open visit).",
+        "2. Manual ID check-in → 'Welcome aboard!' (flash1, timer T0+4200).",
+        "3. Within ~1s, manual ID check-in same member → 'Check-in rejected — already has an open visit' (flash2, own timer ~T0+5100).",
+        "4. Observe at ~T0+4600: flash2 is GONE — cleared by flash1's stale timer ~500ms early."
+      ],
+      "expected": "Each flash persists its full display window; re-showing cancels the previous auto-clear timer.",
+      "actual": "No clearTimeout; newer flashes are wiped early by older timers. Probe: probe_stale_timer_live.py output 'VERDICT: CONFIRMED'.",
+      "evidence": [
+        "audit3/probe_stale_timer_live.py → audit3 console output (flash2 @T0+4600: NONE)",
+        "source: Attendance.tsx showFlash has no clearTimeout",
+        "regression impact: audit2 t2 at_invalid_member_id_rejected failed 3 runs today under load (flash='' read after rapid valid→duplicate→invalid sequence — stale timer wiped the message before the assertion read); passed when fast (canonical run 22/22, instrumented copies 22/22)"
+      ],
+      "impact": "Transient feedback loss only — underlying check-in/rejection logic and persistence are correct (all state assertions green in every t2 run). Breaks an existing regression test intermittently under slow timelines.",
+      "recommendation": "Keep a ref to the pending timer and clearTimeout it at the start of showFlash (one-line fix). Requires authorization — not applied during audit.",
+      "status": "reported_not_fixed",
+      "blocks_regression": "audit2/t2_lifecycle_attendance at_invalid_member_id_rejected (flaky)"
+    },
+    {
+      "id": "F-A3-005",
+      "severity": "P3",
+      "title": "Manual unknown-member-ID attempt shows no feedback when no member is selected",
+      "component": "src/pages/Attendance.tsx — visit-flash render site is nested inside the selected-member card",
+      "description": "The only .visit-flash render site is inside the `{selected && selectedState && ...}` member card. handleManualId() for an unmatched ID calls showFlash('Unknown member') but does not (and cannot) set a selection, so with no member selected the flash state is set but never rendered: the input silently clears and no message appears.",
+      "reproduction": [
+        "1. Fresh /attendance page (no member selected — default state).",
+        "2. Type an unknown ID (e.g., TW-9999) into the manual input and press Enter / Check in.",
+        "3. Observe: input clears, NO 'Unknown member' message appears anywhere (flash element count = 0).",
+        "4. Contrast: after selecting a member (successful check-in attempt first), the same action does show the message inside the member card."
+      ],
+      "expected": "'Unknown member — No member matches …' feedback visible regardless of selection state.",
+      "actual": "No visible feedback when no member is selected; handler runs (input clears) but flash never renders.",
+      "evidence": [
+        "audit3/probe_react_health.py → flash after click: 0, input value: '' with no console errors",
+        "audit3/probe_reload.py → flash_count=0 after button click on fresh page",
+        "source: single render site Attendance.tsx line ~332 nested under selected-card block (line ~317)"
+      ],
+      "impact": "First-use UX gap: a receptionist mistyping an ID on a fresh station sees the box empty with no explanation. State/persistence unaffected.",
+      "recommendation": "Render the flash outside the selected-card block (e.g., adjacent to the manual input) or show an inline error under the input for unknown IDs.",
+      "status": "reported_not_fixed"
+    }
+  ],
+  "verdict": {
+    "decision": "READY WITH CONDITIONS",
+    "rationale": "All critical workflows (member lifecycle, payments incl. overpayment rejection and invoice allocation, attendance QR+manual, class booking/waitlist/cancellation, trainer workload, PT conflicts, equipment, expenses/reports, backup/restore/reset, five demo roles, portal identity/refresh/exit), the full FC4 challenge surface (role route auth, class cancellation propagation, portal persistence/stale IDs, timezone/DST/zone coverage, storage quota + generic write-failure guards), responsive layouts at 390/430/768/1024/1440, keyboard basics, reduced-motion, and production-bundle serving were independently verified green. Five P3 findings (0 P0/P1/P2) are open — none corrupt data or block workflows — but they are confirmed defects, so the release is conditional rather than unconditional.",
+    "conditions": [
+      "C1 — F-A3-004: authorize the one-line clearTimeout fix in showFlash and re-run audit2 t2 to a stable green (t2 already passes when fast; the defect intermittently fails it under load). Alternatively accept a documented waiver for t2's at_invalid_member_id_rejected.",
+      "C2 — F-A3-001 and F-A3-005: fix before any external/accessibility-sensitive demonstration (modal focus containment; unknown-ID feedback visibility), or list as known issues in demo script.",
+      "C3 — F-A3-002 and F-A3-003: fix or list as known issues (label association; mixed-zone time row).",
+      "C4 — Production readiness is explicitly out of demo scope: do not represent this build as production-ready (see production section: no server auth/authz, no server-side API validation, no tenant isolation, no payment gateway, no monitoring/ops tooling)."
+    ],
+    "defects_fixed_during_audit": "none — audit ran read-only on source (sha256 manifest start==end); all findings reported for authorization"
+  }
+}

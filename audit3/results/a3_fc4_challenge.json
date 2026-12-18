@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "c4_plans_owner": {
+      "status": "PASS",
+      "evidence": "nav=1 direct=True after_refresh=True"
+    },
+    "c4_plans_manager": {
+      "status": "PASS",
+      "evidence": "nav=1 direct=True"
+    },
+    "c4_plans_receptionist": {
+      "status": "PASS",
+      "evidence": "nav=0 denied=True after_refresh=True no_create_btn=True"
+    },
+    "c4_plans_trainer": {
+      "status": "PASS",
+      "evidence": "nav=0 denied=True after_refresh=True"
+    },
+    "c4_plans_member_bounced": {
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal bounced=True"
+    },
+    "c4_portal_valid_as_selects": {
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal member_visible=True"
+    },
+    "c4_portal_as_cannot_override": {
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal m1_visible=True m2_present_on_page=False"
+    },
+    "c4_portal_invalid_as_ignored": {
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal m1_visible=True"
+    },
+    "c4_portal_stale_key_safe_fallback": {
+      "status": "PASS",
+      "evidence": "login_shown=True key_after=None no_crash=True"
+    },
+    "c4_tz_midnight_boundary_khi_over_ny_browser": {
+      "status": "PASS",
+      "evidence": "browser=America/New_York configured=Asia/Karachi kpi=23 oracle_khi=23 utc_slice=26 discriminating=True today=2026-12-15"
+    },
+    "c4_tz_dst_boundary_dates": {
+      "status": "PASS",
+      "evidence": "oracle_newest_ny=2026-10-31 oracle_spring_ny=2026-03-07 last_visit_kpi='10/31/2026' spring_row_ok=True (UTC would show 11/01/2026 and Mar 8, 2026)"
+    },
+    "c4_tz_invalid_zone_safe_fallback": {
+      "status": "PASS",
+      "evidence": "booted=True kpi='28' new_console_errors=0"
+    },
+    "c4_tz_restore_valid_zone": {
+      "status": "PASS",
+      "evidence": "kpi=23 oracle=23 tz=Asia/Karachi"
+    },
+    "c4_quota_settings_save": {
+      "status": "PASS",
+      "evidence": "error_toast=True success_suppressed=True form_reverted=True storage_unchanged=True"
+    },
+    "c4_quota_settings_recovery": {
+      "status": "PASS",
+      "evidence": "persisted='A3 Quota Marker'"
+    },
+    "c4_quota_payment_recording": {
+      "status": "PASS",
+      "evidence": "error_toast=True modal_stays_open=True payments 250\u2192250"
+    },
+    "c4_quota_payment_recovery": {
+      "status": "PASS",
+      "evidence": "payments 250\u2192251 modal_closed=True"
+    },
+    "c4_quota_member_edit": {
+      "status": "PASS",
+      "evidence": "error_toast=True modal_stays_open=True stored_phone_unchanged=True ('+92 331 5189341')"
+    },
+    "c4_quota_member_edit_recovery": {
+      "status": "PASS",
+      "evidence": "persisted_phone='+92 300 9990001'"
+    },
+    "c4_generic_exception_settings": {
+      "status": "PASS",
+      "evidence": "error_toast=True success_suppressed=True form_reverted=True storage_unchanged=True"
+    },
+    "c4_quota_demo_reset_blocked": {
+      "status": "PASS",
+      "evidence": "error_toast=True gymName_still='A3 Quota Marker' (seed='TW Fitness Management')"
+    },
+    "c4_quota_demo_reset_recovery": {
+      "status": "PASS",
+      "evidence": "gymName='TW Fitness Management' members=68"
+    },
+    "c4_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "unexpected=[] expected_fault_logs=5"
+    }
+  },
+  "failures": []
+}

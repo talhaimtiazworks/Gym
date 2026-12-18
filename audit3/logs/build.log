@@ -1,0 +1,13 @@
+
+> tw-fitness-management@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 2075 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.96 kB │ gzip:   0.56 kB
+dist/assets/index-DayZVPZT.css     51.17 kB │ gzip:  10.65 kB
+dist/assets/index-O5iMYAYi.js   1,053.82 kB │ gzip: 291.86 kB
+✓ built in 9.03s

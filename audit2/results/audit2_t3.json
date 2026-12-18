@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "tr_create_trainer": {
+      "status": "PASS",
+      "evidence": "trainers 8\u21929, created=True, status=active, phone=0300-1234567"
+    },
+    "tr_edit_trainer_persists_refresh": {
+      "status": "PASS",
+      "evidence": "db phone=0300-9999888, ui card shows=True"
+    },
+    "tr_create_staff": {
+      "status": "PASS",
+      "evidence": "staff 7\u21928, created=True"
+    },
+    "tr_classes_this_week_kpi": {
+      "status": "PASS",
+      "evidence": "Trainers KPI Classes this week=37, db non-archived Mon-Sun=37"
+    },
+    "tr_workload_matches_recompute": {
+      "status": "PASS",
+      "evidence": "trainer=Bilal Ahmed card workload=14% expected=14% (PT 285min / 2016min heuristic capacity)"
+    },
+    "cl_create_class": {
+      "status": "PASS",
+      "evidence": "classes 200\u2192201, fields={'date': '2026-12-17', 'start': '10:00', 'capacity': 1, 'trainerId': 'tr_01', 'status': 'scheduled'}"
+    },
+    "cl_capacity_and_waitlist": {
+      "status": "PASS",
+      "evidence": "A=booked B=waitlist; detail has 1/1=True; waitlist badge=True"
+    },
+    "cl_cancel_booking_auto_promotes_waitlist": {
+      "status": "PASS",
+      "evidence": "after removing A: A booking exists=False (removed entirely by design), B=booked (expect booked via auto-promotion)"
+    },
+    "cl_mark_attended": {
+      "status": "PASS",
+      "evidence": "B status=attended"
+    },
+    "cl_cancel_class_cascades_bookings": {
+      "status": "PASS",
+      "evidence": "class status=cancelled, booking statuses=['attended'] (design: booked\u2192cancelled, attended history preserved \u2014 confirm message states this; code note: waitlist rows are NOT flipped by cancelClass \u2014 none present in this test)"
+    },
+    "cl_week_count_and_boundaries": {
+      "status": "PASS",
+      "evidence": "header=39 db Mon-Sun scheduled=39 (sunday included=True; next-Mon class exists=True; archived exists=True)"
+    },
+    "cl_archived_class_excluded": {
+      "status": "PASS",
+      "evidence": "archived class rendered in calendar=False"
+    },
+    "cl_next_monday_excluded_from_week_count": {
+      "status": "PASS",
+      "evidence": "next Monday 2026-12-21 outside window 2026-12-14..2026-12-20; header=39 recomputed=39"
+    },
+    "pt_create_session": {
+      "status": "PASS",
+      "evidence": "PT 143\u2192144, created={'date': '2026-12-18', 'start': '10:00', 'end': '11:00', 'status': 'scheduled'}"
+    },
+    "pt_trainer_conflict_blocked": {
+      "status": "PASS",
+      "evidence": "PT count after overlap attempt=144 (expect 144), toast='Scheduling conflict\\nTrainer already booked 10:00 AM\u201311:00 AM with Omar Siddiqui on this date.'"
+    },
+    "pt_week_count_consistency": {
+      "status": "PASS",
+      "evidence": "KPI This week=28 db Mon-Sun non-cancelled=28; Completed=52 db=52"
+    },
+    "cl_weekly_count_consistency": {
+      "status": "PASS",
+      "evidence": "header occurrences=1 value=['39']; db any-status=39, db scheduled-only=31 (cancelled class in window is counted by the header \u2014 documented semantics; Trainers/PT share weekStartOf/weekEndOf)"
+    },
+    "cl_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "ops_class_create": {
+      "status": "PASS",
+      "evidence": "created=True cap=1 date=2026-12-17"
+    },
+    "ops_booking_and_waitlist": {
+      "status": "PASS",
+      "evidence": "statuses={'TW-0101': 'booked', 'TW-0102': 'waitlist', 'TW-0103': 'waitlist'}"
+    },
+    "ops_cancel_class_fixed_semantics": {
+      "status": "PASS",
+      "evidence": "copy_mentions_waitlist=True session=cancelled A=attended B=cancelled C=cancelled active=0 rows 3\u21923"
+    },
+    "ops_cancel_class_persisted": {
+      "status": "PASS",
+      "evidence": "after refresh session=cancelled active=0"
+    },
+    "ops_seat_release_auto_promote": {
+      "status": "PASS",
+      "evidence": "pre={'TW-0101': 'booked', 'TW-0102': 'waitlist', 'TW-0103': 'waitlist'} A_removed=True B=booked C=waitlist"
+    },
+    "ops_waitlist_manual_promote": {
+      "status": "PASS",
+      "evidence": "C status after Promote=booked"
+    },
+    "ops_trainer_workload_visible": {
+      "status": "PASS",
+      "evidence": "workload=True next7=True"
+    },
+    "ops_trainer_assignment": {
+      "status": "PASS",
+      "evidence": "member=TW-0164 assignedTrainerId=tr_01 expected=tr_01"
+    },
+    "ops_pt_conflict_prevented": {
+      "status": "PASS",
+      "evidence": "appts 143\u2192143 toast=True detail=True"
+    },
+    "ops_pt_booking_ok": {
+      "status": "PASS",
+      "evidence": "appts 143\u2192144 toast=Session booked"
+    },
+    "ops_equipment_maintenance_status": {
+      "status": "PASS",
+      "evidence": "Treadmill Pro X3: active\u2192maintenance ui_badge=True"
+    },
+    "ops_expense_zero_rejected": {
+      "status": "PASS",
+      "evidence": "error=True expenses 50\u219250"
+    },
+    "ops_expense_create": {
+      "status": "PASS",
+      "evidence": "expenses 50\u219251 amount=1500"
+    },
+    "ops_reports_collected_matches_oracle": {
+      "status": "PASS",
+      "evidence": "page=746705 oracle_windowed[2026-09-01..2026-12-15]=746705"
+    },
+    "ops_reports_expenses_render": {
+      "status": "PASS",
+      "evidence": "charts=4"
+    },
+    "ops_role_owner": {
+      "status": "PASS",
+      "evidence": "plans_loads=True nav=True"
+    },
+    "ops_role_manager": {
+      "status": "PASS",
+      "evidence": "plans_loads=True nav=True"
+    },
+    "ops_role_receptionist": {
+      "status": "PASS",
+      "evidence": "nav_count=0 denied=True after_refresh=True"
+    },
+    "ops_role_trainer": {
+      "status": "PASS",
+      "evidence": "nav=0 plans_denied=True payments_denied=True classes_ok=True"
+    },
+    "ops_role_member_portal": {
+      "status": "PASS",
+      "evidence": "landed=True guard=True refresh_stayed=True portal_key_set=True"
+    },
+    "ops_portal_exit_restores_owner": {
+      "status": "PASS",
+      "evidence": "role=owner url=http://localhost:5173/overview portal_key_cleared=True"
+    },
+    "ops_portal_login_refresh_identity": {
+      "status": "PASS",
+      "evidence": "login=True home=True name=True after_refresh_same_member=True member=TW-0101"
+    },
+    "ops_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

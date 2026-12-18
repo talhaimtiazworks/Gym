@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "a3_seed_pristine_baseline": {
+      "status": "PASS",
+      "evidence": "members=68 payments=250 tz=Asia/Karachi today=2026-12-15"
+    },
+    "a3_member_create": {
+      "status": "PASS",
+      "evidence": "members=69 memberId=TW-0169 subs=1"
+    },
+    "a3_membership_purchase_dates": {
+      "status": "PASS",
+      "evidence": "start=2026-12-15 end=2027-01-14 status=active (today=2026-12-15)"
+    },
+    "a3_member_edit": {
+      "status": "PASS",
+      "evidence": "persisted_phone=+92 300 1112233"
+    },
+    "a3_membership_renewal": {
+      "status": "PASS",
+      "evidence": "new=1 old_preserved=True start=2027-01-15 end=2027-02-14 expected=2027-02-14"
+    },
+    "a3_freeze_membership": {
+      "status": "PASS",
+      "evidence": "window=2026-12-15\u21922026-12-18 ui_frozen=True"
+    },
+    "a3_frozen_checkin_blocked": {
+      "status": "PASS",
+      "evidence": "flash='Check-in rejected\\n\\nMembership is frozen. Unfreeze before check-in.' attendance_rows=0"
+    },
+    "a3_unfreeze_extends_expiry": {
+      "status": "PASS",
+      "evidence": "endDate=2027-02-17 expected=2027-02-17 freeze_cleared=True"
+    },
+    "a3_payment_partial": {
+      "status": "PASS",
+      "evidence": "amountPaid 0\u219214000 (+14000) status=partial payments 250\u2192251"
+    },
+    "a3_payment_overpay_rejected": {
+      "status": "PASS",
+      "evidence": "modal_open=True error_shown=True amountPaid_unchanged=True payments_unchanged=True"
+    },
+    "a3_payment_full_allocation": {
+      "status": "PASS",
+      "evidence": "amountPaid=28000/28000 status=paid oracle_received=28000"
+    },
+    "a3_attendance_manual_checkin": {
+      "status": "PASS",
+      "evidence": "flash='Welcome aboard!\\n\\nOmar Siddiqui \u00b7 checked in at 10:20 PM (manual)' rows 1068\u21921069 new_row_method=manual"
+    },
+    "a3_qr_code_generated": {
+      "status": "PASS",
+      "evidence": "present=True src_head='data:image/png;base64,iV'"
+    },
+    "a3_attendance_unknown_id": {
+      "status": "PASS",
+      "evidence": "flash='Unknown member\\n\\nNo member matches \u201cTW-9999\u201d. Check the member ID and t' rows_unchanged=True"
+    },
+    "a3_expiry_state_visible": {
+      "status": "PASS",
+      "evidence": "member=TW-0101 endDate 2027-01-02\u21922026-12-10 oracle=expired ui_expired=True"
+    },
+    "a3_attendance_expired_blocked": {
+      "status": "PASS",
+      "evidence": "flash='Check-in rejected\\n\\nMembership expired on 2026-12-10. Renew to allow check-in.' rows_unchanged=True"
+    },
+    "a3_backup_export": {
+      "status": "PASS",
+      "evidence": "has_members=True has_settings=True members=69"
+    },
+    "a3_member_delete": {
+      "status": "PASS",
+      "evidence": "members=68 custom_gone=True"
+    },
+    "a3_backup_restore_roundtrip": {
+      "status": "PASS",
+      "evidence": "members=69 custom_back=True"
+    },
+    "a3_demo_reset_restores_seed": {
+      "status": "PASS",
+      "evidence": "members=68 ids_match=True invoices_match=True payments 250==250 tz=Asia/Karachi"
+    },
+    "a3_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

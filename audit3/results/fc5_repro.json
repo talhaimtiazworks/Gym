@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "f5_repro_F1_initial_focus": {
+      "status": "PASS",
+      "evidence": "defect reproduced when focus NOT in modal; on open activeElement={'tag': 'BUTTON', 'cls': 'btn', 'text': 'Add Member', 'inModal': False}"
+    },
+    "f5_repro_F1_tab_escapes": {
+      "status": "PASS",
+      "evidence": "focus left dialog during Tab cycle; path=[('BUTTON', 'chip chip-active', False), ('BUTTON', 'chip', False), ('BUTTON', 'chip', False), ('BUTTON', 'chip', False), ('BUTTON', 'chip', False), ('INPUT', 'input', False), ('SELECT', 'select', False), ('BUTTON', 'icon-btn', False)]"
+    },
+    "f5_repro_F1_escape_closes": {
+      "status": "PASS",
+      "evidence": "modal count after Escape=0"
+    },
+    "f5_repro_F1_focus_not_restored": {
+      "status": "FAIL",
+      "evidence": "defect reproduced when focus NOT restored to trigger; after close activeElement={'tag': 'BUTTON', 'cls': 'btn', 'text': 'Add Member', 'inModal': False}"
+    },
+    "f5_repro_F1_nested_confirm_opens": {
+      "status": "PASS",
+      "evidence": "parent modal open + confirm opened; .modal count=2; focus={'tag': 'BUTTON', 'cls': 'btn btn-secondary btn-sm', 'text': 'Cancel class', 'inModal': True}"
+    },
+    "f5_repro_F1_nested_escape_scope": {
+      "status": "PASS",
+      "evidence": "defect reproduced when parent ALSO closed; modals left after Escape=0 (1=only confirm closed)"
+    },
+    "f5_repro_F2_member_form_unassociated": {
+      "status": "FAIL",
+      "evidence": "member form: {'total': 17, 'withLabel': 1, 'ariaOnly': 0, 'unnamed': [{'tag': 'INPUT', 'ph': 'Search name, ID, phone or emai', 'type': 'text'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': 'e.g. Ahmed', 'type': 'text'}, {'tag': 'INPUT', 'ph': 'e.g. Khan', 'type': 'text'}, {'tag': 'INPUT', 'ph': 'name@example.com', 'type': 'email'}, {'tag': 'INPUT', 'ph': '+92 300 1234567', 'type': 'text'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': '', 'type': 'date'}, {'tag': 'INPUT', 'ph': 'Street, area, city', 'type': 'text'}, {'tag': 'INPUT', 'ph': 'Full name', 'type': 'text'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': '+92 3\u2026', 'type': 'text'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': '', 'type': 'date'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'TEXTAREA', 'ph': 'Preferences, medical notes, go', 'type': 'textarea'}]}"
+    },
+    "f5_repro_F2_payment_form_unassociated": {
+      "status": "PASS",
+      "evidence": "payment form: {'total': 13, 'withLabel': 0, 'ariaOnly': 0, 'unnamed': [{'tag': 'INPUT', 'ph': 'Search member, reference\u2026', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'date'}, {'tag': 'INPUT', 'ph': '', 'type': 'date'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': '\u20a8 0', 'type': 'number'}, {'tag': 'INPUT', 'ph': '', 'type': 'date'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': 'e.g. TRX-88213 / receipt no.', 'type': 'text'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'TEXTAREA', 'ph': 'Reason for the change or extra', 'type': 'textarea'}]}"
+    },
+    "f5_repro_F2_settings_unassociated": {
+      "status": "PASS",
+      "evidence": "settings: {'total': 12, 'withLabel': 0, 'ariaOnly': 0, 'unnamed': [{'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'INPUT', 'ph': '', 'type': 'time'}, {'tag': 'INPUT', 'ph': '', 'type': 'time'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'SELECT', 'ph': '', 'type': 'select-one'}, {'tag': 'INPUT', 'ph': '', 'type': 'text'}, {'tag': 'TEXTAREA', 'ph': '', 'type': 'textarea'}]}"
+    },
+    "f5_repro_F2_unlabeled_controls_exist": {
+      "status": "PASS",
+      "evidence": "station unnamed=[{'ph': 'Search by name, phone or m', 'cls': 'input'}, {'ph': 'TW-0101', 'cls': 'input'}]; palette={'labels': 0, 'aria': None}"
+    },
+    "f5_repro_F5_unknown_no_feedback_fresh": {
+      "status": "PASS",
+      "evidence": "fresh station (no selection): visit-flash count=0 after unknown ID (0 = defect)"
+    },
+    "f5_repro_F5_unknown_with_selection_shows": {
+      "status": "PASS",
+      "evidence": "after selection: flash count=1 text=Unknown member\n\nNo member matches \u201cTW-9998\u201d. Check the membe"
+    },
+    "f5_repro_F3_mixed_zone_row": {
+      "status": "PASS",
+      "evidence": "NY browser, KHI gym: {'row': {'date': 'Dec 15, 2026', 'checkin': '02:30 PM', 'checkout': 'In gym'}, 'instant': '2026-12-15T00:30:00+05:00 (KHI 00:30 \u2192 NY 14:30 prev day)', 'shown_time': '02:30 PM', 'shown_is_browser_ny_time': True, 'date_is_business_khi': True}"
+    },
+    "f5_repro_console_errors": {
+      "status": "PASS",
+      "evidence": "[]"
+    }
+  },
+  "failures": [
+    "f5_repro_F1_focus_not_restored",
+    "f5_repro_F2_member_form_unassociated"
+  ]
+}

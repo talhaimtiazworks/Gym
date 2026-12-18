@@ -1,0 +1,24 @@
+[PASS] lc_create_membership_generates_sub_and_invoice_only: member=TW-0169 sub 2026-12-15→2027-01-14 (expected +30d) invoice=TW-INV-1135 total=₨3,500 status=issued; revenue unchanged=True (₨249,344)
+[PASS] lc_created_member_persists_refresh: members after reload=69
+[PASS] lc_renewal_generation1_linkage: new sub 2027-03-05→2027-06-03 renewedFromId=sub_00006 prev=sub_00006 status now expired; expectedStart=2027-03-05; lineageLabels=1
+[PASS] lc_renewal_generation2_chain: chain: sub_00006 → sub_mxow4khb_1_t2wkj → sub_mxow4lyh_6_fps7t; gen2 start=2027-06-04 (prev end +1 = 2027-06-04)
+[PASS] lc_renewal_after_expiry_reactivates: expired sub end=2026-12-02 → new 2026-12-15→2027-12-15 renewedFromId=sub_00011 member status=active
+[PASS] lc_plan_change_via_renewal: plan plan_03 → plan_01 (Monthly), pricePaid=₨3,500, invoice=TW-INV-1139 item='Monthly renewal (30 days)'
+[PASS] lc_freeze_blocks_checkin: state=frozen window=2026-12-13..2026-12-20 alert='Membership is frozen. Unfreeze before check-in.' checkInDisabled=True
+[PASS] lc_unfreeze_clears_window_and_extends_expiry: freeze fields cleared=True end 2026-12-25→2027-01-01 (expected +7d = 2027-01-01) state=active
+[PASS] lc_expiring_today_boundary_allows_access: endDate=today → state=expiring, checkInEnabled=True, checkedIn=True
+[PASS] lc_expired_yesterday_boundary_blocks_access: endDate=yesterday → state=expired, cardCheckInDisabled=False (member holds the open visit from the expiring-today step, so the card shows Check Out), alert='Membership expired on 2026-12-14. Renew to allow check-in.', flash='Check-in rejected\n\nMembership expired on 2026-12-14. Renew to allow check-in.'
+[PASS] at_valid_manual_checkin: flash='Welcome aboard!\n\nOmar Siddiqui · checked in at 04:03 PM (manual)'; open visits 18→19
+[PASS] at_duplicate_checkin_blocked: flash='Check-in rejected\n\nMember already has an open visit. Check them out first.'; open visits unchanged=True
+[PASS] at_invalid_member_id_rejected: flash='Unknown member\n\nNo member matches “TW-9999”. Check the member ID and try again.'
+[PASS] at_expired_membership_blocked: flash='Check-in rejected\n\nMembership expired on 2026-11-22. Renew to allow check-in.' (fixture=TW-0107)
+[PASS] at_frozen_membership_blocked: flash='Check-in rejected\n\nMembership is frozen. Unfreeze before check-in.'
+[PASS] at_in_gym_count_matches_records: UI=19 records=19 (persists after refresh)
+[PASS] at_checkout_records_duration: checkoutBtn=True record={'checkOutAt': '2026-12-15T16:03:44', 'durationMin': 0}
+[PASS] at_analytics_matches_records: station Today's check-ins=28, analytics Today=28, records=28; Last7 UI=140 records=140
+[PASS] at_trainer_role_can_check_in: stationVisible=True trainerCheckIn=True
+[PASS] lc_delete_member_keeps_financial_history: memberGone=True subsGone=True invoices kept=2/2 payments kept=4/4 (invoice total now 139, payments 253)
+[PASS] lc_timezone_setting_present: timeZone setting visible='YYYY-MM-DD'; note: date logic (todayISO) uses the BROWSER clock — settings.timeZone is display metadata only (verified by code inspection: no other usage)
+[PASS] lc_console_errors_zero: 0 errors: []
+
+==== 22/22 checks passed ====

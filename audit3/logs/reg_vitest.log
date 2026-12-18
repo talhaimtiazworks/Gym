@@ -1,0 +1,15 @@
+
+ RUN  v2.1.9 /home/user/tw-fitness-management
+
+ ✓ src/lib/paymentAllocation.test.ts (19 tests) 631ms
+ ✓ src/lib/business.test.ts (35 tests) 150ms
+ ✓ src/lib/seedRealism.test.ts (14 tests) 21ms
+ ✓ src/lib/timezone.test.ts (16 tests) 27ms
+ ✓ src/lib/flashTimer.test.ts (8 tests) 11ms
+ ✓ src/lib/businessTimeOf.test.ts (8 tests) 27ms
+
+ Test Files  6 passed (6)
+      Tests  100 passed (100)
+   Start at  16:57:14
+   Duration  3.35s (transform 295ms, setup 0ms, collect 551ms, tests 865ms, environment 1ms, prepare 915ms)
+

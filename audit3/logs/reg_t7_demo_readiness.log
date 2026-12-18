@@ -1,0 +1,13 @@
+[PASS] demo_dashboard_first_impression: heading='Welcome back, Talha 👋', KPI cards=8, charts=16, quick actions found=['add member', 'new member', 'record payment'], no NaN/undefined=[True]
+[PASS] demo_kpi_explanations: 8/8 KPI cards carry a third-line explanation (kpi-foot) e.g. 'Total Members\n68\n—\n49 active right now'
+[PASS] demo_nav_discoverability: 14 nav links: ['Overview', 'Members\n8', 'Membership Plans', 'Attendance', 'Trainers & Staff', 'Classes & Bookings', 'Workout Plans', 'Personal Training', 'Equipment\n5', 'Payments\n19', 'Expenses', 'Reports', 'Member Portal', 'Settings']; Member Portal link=True
+[PASS] demo_data_believable: members=68, placeholder names=[], scheduled classes upcoming=117, expenses=50, equipment=28, open invoices=20, attendance within 120d=1068/1068
+[PASS] demo_no_unfinished_markers: scanned 12 modules; hits=none
+[PASS] demo_workflow_record_payment: search→profile=True; payments tab has Record Payment=True; payment modal amount field=True; invoice linked via 'Apply to invoice'=True; invoice amountPaid 1800→2300 (outstanding was ₨1700); toast='Payment recorded\n₨500 · Omar Siddiqui'
+[PASS] demo_mode_transparency: banner='DEMO MODE\n·\nFictional sample data — every record is generated for demonstration only.\nReset demo'; role pill='Owner\nDEMO'; portal login explains demo sign-in=True
+[PASS] demo_portal_feel: portal sections present=['membership', 'payments', 'upcoming', 'visits', 'workout']; exit control (labelled demo)=True
+[PASS] demo_reports_interpretability: report tabs=['Member Growth', 'Expirations', 'Membership Distribution', 'Attendance', 'Class Participation', 'Trainer Performance', 'Revenue', 'Expenses', 'Profitability', 'Outstanding Payments']; range control/date context visible=True
+[PASS] demo_settings_discoverability: settings sections=['Business Profile', 'Preferences', 'Users & Roles', 'Data Management', 'About']
+[PASS] demo_console_errors_zero: errors=[]
+
+==== 11/11 checks passed ====

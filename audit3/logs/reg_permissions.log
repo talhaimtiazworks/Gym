@@ -1,0 +1,303 @@
+{
+  "owner": {
+    "routes": {
+      "overview": {
+        "url": "/overview",
+        "denied": false
+      },
+      "members": {
+        "url": "/members",
+        "denied": false
+      },
+      "member_profile": {
+        "url": "/members/mem_001",
+        "denied": false
+      },
+      "plans": {
+        "url": "/plans",
+        "denied": false
+      },
+      "attendance": {
+        "url": "/attendance",
+        "denied": false
+      },
+      "trainers": {
+        "url": "/trainers",
+        "denied": false
+      },
+      "classes": {
+        "url": "/classes",
+        "denied": false
+      },
+      "workouts": {
+        "url": "/workouts",
+        "denied": false
+      },
+      "pt": {
+        "url": "/pt",
+        "denied": false
+      },
+      "equipment": {
+        "url": "/equipment",
+        "denied": false
+      },
+      "payments": {
+        "url": "/payments",
+        "denied": false
+      },
+      "expenses": {
+        "url": "/expenses",
+        "denied": false
+      },
+      "reports": {
+        "url": "/reports",
+        "denied": false
+      },
+      "settings": {
+        "url": "/settings",
+        "denied": false
+      },
+      "portal": {
+        "url": "/portal",
+        "denied": false
+      }
+    },
+    "nav": [
+      "Overview",
+      "Members",
+      "Membership Plans",
+      "Attendance",
+      "Trainers & Staff",
+      "Classes & Bookings",
+      "Workout Plans",
+      "Personal Training",
+      "Equipment",
+      "Payments",
+      "Expenses",
+      "Reports",
+      "Member Portal",
+      "Settings"
+    ],
+    "checks": {
+      "role_before_refresh": "Owner DEMO",
+      "role_after_refresh": "Owner DEMO"
+    }
+  },
+  "manager": {
+    "routes": {
+      "overview": {
+        "url": "/overview",
+        "denied": false
+      },
+      "members": {
+        "url": "/members",
+        "denied": false
+      },
+      "member_profile": {
+        "url": "/members/mem_001",
+        "denied": false
+      },
+      "plans": {
+        "url": "/plans",
+        "denied": false
+      },
+      "attendance": {
+        "url": "/attendance",
+        "denied": false
+      },
+      "trainers": {
+        "url": "/trainers",
+        "denied": false
+      },
+      "classes": {
+        "url": "/classes",
+        "denied": false
+      },
+      "workouts": {
+        "url": "/workouts",
+        "denied": false
+      },
+      "pt": {
+        "url": "/pt",
+        "denied": false
+      },
+      "equipment": {
+        "url": "/equipment",
+        "denied": false
+      },
+      "payments": {
+        "url": "/payments",
+        "denied": false
+      },
+      "expenses": {
+        "url": "/expenses",
+        "denied": false
+      },
+      "reports": {
+        "url": "/reports",
+        "denied": false
+      },
+      "settings": {
+        "url": "/settings",
+        "denied": false
+      },
+      "portal": {
+        "url": "/portal",
+        "denied": false
+      }
+    },
+    "nav": [
+      "Overview",
+      "Members",
+      "Membership Plans",
+      "Attendance",
+      "Trainers & Staff",
+      "Classes & Bookings",
+      "Workout Plans",
+      "Personal Training",
+      "Equipment",
+      "Payments",
+      "Expenses",
+      "Reports",
+      "Member Portal",
+      "Settings"
+    ],
+    "checks": {
+      "role_before_refresh": "Manager DEMO",
+      "role_after_refresh": "Manager DEMO"
+    }
+  },
+  "receptionist": {
+    "routes": {
+      "overview": {
+        "url": "/overview",
+        "denied": false
+      },
+      "members": {
+        "url": "/members",
+        "denied": false
+      },
+      "member_profile": {
+        "url": "/members/mem_001",
+        "denied": false
+      },
+      "plans": {
+        "url": "/plans",
+        "denied": true
+      },
+      "attendance": {
+        "url": "/attendance",
+        "denied": false
+      },
+      "trainers": {
+        "url": "/trainers",
+        "denied": false
+      },
+      "classes": {
+        "url": "/classes",
+        "denied": false
+      },
+      "workouts": {
+        "url": "/workouts",
+        "denied": false
+      },
+      "pt": {
+        "url": "/pt",
+        "denied": false
+      },
+      "equipment": {
+        "url": "/equipment",
+        "denied": false
+      },
+      "payments": {
+        "url": "/payments",
+        "denied": false
+      },
+      "expenses": {
+        "url": "/expenses",
+        "denied": true
+      },
+      "reports": {
+        "url": "/reports",
+        "denied": true
+      },
+      "settings": {
+        "url": "/settings",
+        "denied": true
+      },
+      "portal": {
+        "url": "/portal",
+        "denied": false
+      }
+    },
+    "nav": [
+      "Overview",
+      "Members",
+      "Attendance",
+      "Trainers & Staff",
+      "Classes & Bookings",
+      "Workout Plans",
+      "Personal Training",
+      "Equipment",
+      "Payments",
+      "Member Portal"
+    ],
+    "checks": {
+      "role_before_refresh": "Receptionist DEMO",
+      "role_after_refresh": "Receptionist DEMO"
+    }
+  },
+  "trainer": {
+    "routes": {
+      "overview": {
+        "url": "/overview",
+        "denied": false
+      },
+      "members": {
+        "url": "/members",
+        "denied": false
+      },
+      "member_profile": {
+        "url": "/members/mem_001",
+        "denied": false
+      },
+      "plans": {
+        "url": "/plans",
+        "denied": true
+      },
+      "attendance": {
+        "url": "/attendance",
+        "denied": false
+      },
+      "trainers": {
+        "url": "/trainers",
+        "denied": false
+      },
+      "classes": {
+        "url": "/classes",
+        "denied": false
+      },
+      "workouts": {
+        "url": "/workouts",
+        "denied": false
+      },
+      "pt": {
+        "url": "/pt",
+        "denied": false
+      },
+      "equipment": {
+        "url": "/equipment",
+        "denied": false
+      },
+      "payments": {
+        "url": "/payments",
+        "denied": true
+      },
+      "expenses": {
+        "url": "/expenses",
+        "denied": true
+      },
+      "reports": {
+        "url": "/reports",
+    
+saved /home/user/tw-fitness-management/scripts/audit_permissions_result.json

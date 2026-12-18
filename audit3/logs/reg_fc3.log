@@ -1,0 +1,11 @@
+[PASS] fc3_direct_portal_nav_exit: login shown=True; url=http://localhost:5173/overview; role=owner
+[PASS] fc3_portal_login_exit_restores_owner: entered portal as member=True; identity restored after refresh=True; role after refresh='member'; final role='owner'; url=http://localhost:5173/overview; pill='Owner'; bounced back=False
+[PASS] fc3_member_switch_returns_portal: url=http://localhost:5173/portal; role=member
+[PASS] fc3_portal_home_exit_regression: role=owner; url=http://localhost:5173/overview
+[PASS] fc3_as_deep_link_regression: role=member; param stripped=True; member visible=True
+[PASS] fc3_member_route_guard_intact: role=member direct /settings → http://localhost:5173/portal
+[PASS] fc3_exit_before_role_loop: role=owner; url=http://localhost:5173/overview
+[PASS] fc3_all_roles_persist_refresh: {'Owner': True, 'Manager': True, 'Receptionist': True, 'Trainer': True, 'Member': True}
+[PASS] fc3_console_errors_zero: errors=[]
+
+==== 9/9 checks passed ====

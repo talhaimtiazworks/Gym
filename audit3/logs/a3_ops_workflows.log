@@ -1,0 +1,25 @@
+[PASS] ops_class_create: created=True cap=1 date=2026-12-17
+[PASS] ops_booking_and_waitlist: statuses={'TW-0101': 'booked', 'TW-0102': 'waitlist', 'TW-0103': 'waitlist'}
+[PASS] ops_cancel_class_fixed_semantics: copy_mentions_waitlist=True session=cancelled A=attended B=cancelled C=cancelled active=0 rows 3→3
+[PASS] ops_cancel_class_persisted: after refresh session=cancelled active=0
+[PASS] ops_seat_release_auto_promote: pre={'TW-0101': 'booked', 'TW-0102': 'waitlist', 'TW-0103': 'waitlist'} A_removed=True B=booked C=waitlist
+[PASS] ops_waitlist_manual_promote: C status after Promote=booked
+[PASS] ops_trainer_workload_visible: workload=True next7=True
+[PASS] ops_trainer_assignment: member=TW-0164 assignedTrainerId=tr_01 expected=tr_01
+[PASS] ops_pt_conflict_prevented: appts 143→143 toast=True detail=True
+[PASS] ops_pt_booking_ok: appts 143→144 toast=Session booked
+[PASS] ops_equipment_maintenance_status: Treadmill Pro X3: active→maintenance ui_badge=True
+[PASS] ops_expense_zero_rejected: error=True expenses 50→50
+[PASS] ops_expense_create: expenses 50→51 amount=1500
+[PASS] ops_reports_collected_matches_oracle: page=746705 oracle_windowed[2026-09-01..2026-12-15]=746705
+[PASS] ops_reports_expenses_render: charts=4
+[PASS] ops_role_owner: plans_loads=True nav=True
+[PASS] ops_role_manager: plans_loads=True nav=True
+[PASS] ops_role_receptionist: nav_count=0 denied=True after_refresh=True
+[PASS] ops_role_trainer: nav=0 plans_denied=True payments_denied=True classes_ok=True
+[PASS] ops_role_member_portal: landed=True guard=True refresh_stayed=True portal_key_set=True
+[PASS] ops_portal_exit_restores_owner: role=owner url=http://localhost:5173/overview portal_key_cleared=True
+[PASS] ops_portal_login_refresh_identity: login=True home=True name=True after_refresh_same_member=True member=TW-0101
+[PASS] ops_console_errors_zero: errors=[]
+
+==== 23/23 checks passed ====

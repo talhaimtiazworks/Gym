@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "perm_owner_full_access": {
+      "status": "PASS",
+      "evidence": "/settings denied=False; nav has finance+settings=True; sees 'Reset demo data'=True"
+    },
+    "perm_manager_settings_and_reports": {
+      "status": "PASS",
+      "evidence": "nav Settings=True Reports=True; /settings denied=False; /reports denied=False"
+    },
+    "perm_manager_no_danger_reset": {
+      "status": "PASS",
+      "evidence": "manager sees 'Reset demo data'=False (settings:danger is Owner-only per matrix)"
+    },
+    "perm_receptionist_nav": {
+      "status": "PASS",
+      "evidence": "nav: Payments=True Members=True Settings=False Reports=False Expenses=False"
+    },
+    "perm_receptionist_routes": {
+      "status": "PASS",
+      "evidence": "/settings denied=True /reports denied=True /expenses denied=True /payments OK=True /members OK=True"
+    },
+    "perm_receptionist_crud": {
+      "status": "PASS",
+      "evidence": "'Add member' visible=True; profile menu has 'Record payment'=True; has 'Delete member'=False"
+    },
+    "perm_trainer_nav": {
+      "status": "PASS",
+      "evidence": "nav: Members=True Classes=True PT=True Equipment=True; Payments=False Settings=False Reports=False Expenses=False"
+    },
+    "perm_trainer_routes": {
+      "status": "PASS",
+      "evidence": "computed: /payments=True/False, /expenses=True/False, /reports=True/False, /settings=True/False; /members denied=False (allowed for trainer); /plans denied=True (FC4: route guard now mirrors nav perm plans:write \u2014 trainer denied)"
+    },
+    "perm_trainer_no_financials_no_delete": {
+      "status": "PASS",
+      "evidence": "profile menu 'Record payment'=False, 'Delete member'=False; page 'Record Payment'=False"
+    },
+    "perm_member_portal_redirect": {
+      "status": "PASS",
+      "evidence": "switch\u2192portal=True; sessionStorage twfm.role='member'; /settings\u2192portal=True; /overview\u2192portal=True"
+    },
+    "perm_portal_login_scope": {
+      "status": "PASS",
+      "evidence": "non-portalAccess member TW-0114 hidden=True; portalAccess member listed=True (db portalAccess=61/68)"
+    },
+    "perm_portal_deep_link": {
+      "status": "PASS",
+      "evidence": "role=member; param stripped=True; member name in portal=True"
+    },
+    "perm_portal_refresh_stays_in_portal": {
+      "status": "PASS",
+      "evidence": "url=http://localhost:5173/portal; role=member; stays in portal after refresh (FC4 F-A2-004: member selection now persists for the tab session \u2014 portal home, not a redirect to admin)"
+    },
+    "perm_portal_login_exit_loop": {
+      "status": "PASS",
+      "evidence": "portal-home exit: role=owner, url=http://localhost:5173/overview"
+    },
+    "perm_portal_exit_restores_owner": {
+      "status": "PASS",
+      "evidence": "after recovery exit: role=owner, url=http://localhost:5173/overview"
+    },
+    "perm_role_persistence_refresh": {
+      "status": "PASS",
+      "evidence": "pill before refresh='Receptionist', after='Receptionist'; /settings denied=True; after refresh still denied as Receptionist=True"
+    },
+    "perm_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  },
+  "failures": []
+}

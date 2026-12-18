@@ -1,0 +1,74 @@
+/* ============================================================
+   TW Fitness Management — Design tokens
+   Premium commercial design language · TalhaImtiazWorks
+   ============================================================ */
+
+:root {
+  /* brand palette */
+  --green-50: #EDF9F0;
+  --green-100: #DDF3E3;
+  --green-200: #BCE8CA;
+  --green-300: #8FD9A9;
+  --green-400: #4FC273;
+  --green-500: #22A447;
+  --green-600: #137A35;
+  --green-700: #0E5F29;
+  --green-900: #0A3D1C;
+
+  /* neutrals */
+  --bg: #F5F8F5;
+  --bg-soft: #EFF4EF;
+  --surface: #FFFFFF;
+  --surface-2: #FAFCFA;
+  --text: #17251B;
+  --text-2: #3D4F44;
+  --muted: #718078;
+  --muted-2: #9AA7A0;
+  --border: #E7EEE8;
+  --border-strong: #D6E2D9;
+
+  /* semantic */
+  --danger: #D64545;
+  --danger-bg: #FCEDED;
+  --warn: #D98A1F;
+  --warn-bg: #FCF3E4;
+  --info: #1D6FA5;
+  --info-bg: #EAF3FA;
+  --violet: #6B4FBB;
+  --violet-bg: #F0EDFA;
+  --teal: #0E8C6A;
+  --teal-bg: #E6F5F0;
+
+  /* radii */
+  --r-xs: 5px;
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* shadows */
+  --sh-1: 0 1px 2px rgba(23, 37, 27, 0.05);
+  --sh-2: 0 2px 8px rgba(23, 37, 27, 0.06), 0 1px 2px rgba(23, 37, 27, 0.04);
+  --sh-3: 0 8px 24px rgba(23, 37, 27, 0.09), 0 2px 6px rgba(23, 37, 27, 0.05);
+  --sh-4: 0 24px 56px rgba(23, 37, 27, 0.16);
+  --sh-focus: 0 0 0 3px rgba(34, 164, 71, 0.22);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 150ms;
+  --dur-2: 260ms;
+  --dur-3: 460ms;
+
+  /* layout */
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 64px;
+  --content-max: 1440px;
+
+  /* typography */
+  --font: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,21 @@
+[PASS] S1_expires_today: 'Welcome aboard!\n\nOmar Siddiqui · checked in at 05:02 PM (manual)'
+[PASS] S2_expired_yesterday: 'Check-in rejected\n\nMembership expired on 2026-12-14. Renew to allow check-in.'
+[PASS] S3_frozen_checkin: 'Check-in rejected\n\nMembership is frozen. Unfreeze before check-in.'
+[PASS] S4_renew_before_expiry: start=2027-01-03 (old end 2027-01-02+1), renewedFromId=sub_00003, old.status=expired, new end=2027-02-02, subs 128->129, payments +1, invoices +1, toast='Membership renewed\nMonthly · valid until 2027-02-02'
+[PASS] S5_renew_after_expiry: start=2026-12-15, member.status=active, new end=2027-01-14, sub.status=active
+[PASS] S6_partial_payment: invoice TW-INV-1003: balance 1700 -> 850 (paid 850), inv.status=partial, new payment status=paid, toast='Payment recorded\n₨850 · Omar Siddiqui'
+[PASS] S7_multiple_open_invoices: member Danish Hashmi has 2 open invoices; expected outstanding sum=14400; profile shows Outstanding card=True; created_via_renewal=False; payments page open invoices text present=True
+[PASS] S8_unpaid_invoice_revenue: UI collected=249344, independent sum(paid payments this month)=249344, open invoice balances (must NOT be in revenue)=200900
+[PASS] S9_pt_overlap: existing appt 2026-12-16 19:30-20:30 trainer=tr_04; new appointments added=0; toast='Scheduling conflict\nTrainer already booked 7:30 PM–8:30 PM with Nimra Baig on this date.'
+[PASS] S10_full_class_waitlist: class 'Cardio Blast' 6/20 seats (capacity_fixture=True); booking status=waitlist; toast='Class full — added to waitlist\nClass is full — member added to waitlist.'
+[PASS] S11_waitlist_promotion: removed victim booking=True; waiter 'Omar Siddiqui' status now=booked
+[PASS] S12_delete_member_financials: member removed=True; payments kept (5)=True; invoices kept (3)=True; payments page rows=32; toast=''
+[PASS] S13_backup_lifecycle: {"invalid_imports": {"invalid_json": {"error_text": "File is not valid JSON.", "db_unchanged": true}, "future_version": {"error_text": "Backup version 999 is newer than supported (1).", "db_unchanged": true}, "missing_collection": {"error_text": "Backup is missing the \"expenses\" collection.", "db_unchanged": true}, "orphan_subscription": {"error_text": "Restore failed\n1 membership(s) reference members that do not exist.", "db_unchanged": true}}, "valid_restore": {"marker_created_count": 69, "marker_gone": true, "count_restored": true, "toast": "Backup restored\nAll data was replaced with the backup contents."}}
+[PASS] S14_refresh_mid_operation: members 68->68; draft persisted=False; modal reopened=False; app loaded cleanly
+[PASS] P1_refresh_after_create: members after create=69, after refresh=69, present=True
+[PASS] P2_successive_updates: added=3, expenses now=53, after refresh=53
+[PASS] P3_demo_reset: members=68; 'Persist' gone=True; expenses back to seed=50
+[INFO] P4_quota_reliability: db size=745850 bytes (728 KB); filler insert error=None; quota probe=ok; mutation persisted (in-memory, after reload)=(True, True)
+
+Saved /home/user/tw-fitness-management/scripts/audit_scenarios_result.json
+FAILURES: none

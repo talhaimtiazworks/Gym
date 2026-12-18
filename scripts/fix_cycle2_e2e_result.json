@@ -1,0 +1,82 @@
+{
+  "week_trainers_kpi_calendar_week": {
+    "status": "PASS",
+    "evidence": "KPI=37 db[ 2026-12-14..2026-12-20 non-archived ]=37 foot='Mon\u2013Sun calendar week'"
+  },
+  "week_classes_header_agrees_with_trainers": {
+    "status": "PASS",
+    "evidence": "Classes header=37 Trainers KPI=37 db=37 currentWeekBadge=True"
+  },
+  "week_pt_kpi_calendar_week": {
+    "status": "PASS",
+    "evidence": "PT KPI=27 db non-cancelled [ 2026-12-14..2026-12-20 ]=27"
+  },
+  "week_shared_definition_evidence": {
+    "status": "PASS",
+    "evidence": "trainers=37 classes=37 db=37; window 2026-12-14 (Mon) \u2192 2026-12-20 (Sun)"
+  },
+  "renewals_tracked_on_plans": {
+    "status": "PASS",
+    "evidence": "renewedFromId subscriptions in seed = 60"
+  },
+  "renewals_kpi_from_records": {
+    "status": "PASS",
+    "evidence": "Plans 'Renewals tracked'=60 db renewedFromId=60"
+  },
+  "renewal_lineage_visible_on_profile": {
+    "status": "PASS",
+    "evidence": "member=mem_001 lineageLabels=2 timelineItems=3 memberSubscriptions=3"
+  },
+  "renewal_invoice_history_consistent": {
+    "status": "PASS",
+    "evidence": "renewal invoices=63 allAmountPaidWithinTotal=True"
+  },
+  "equipment_table_shows_past_due_dates": {
+    "status": "PASS",
+    "evidence": "table danger (past-due date) badges=5 db overdue=5"
+  },
+  "equipment_overdue_alerts_visible_not_hidden": {
+    "status": "PASS",
+    "evidence": "section 'overdue since' items=5 db overdue=5 of 28 assets"
+  },
+  "equipment_due_soon_reminders_visible": {
+    "status": "PASS",
+    "evidence": "section total=12 db overdue+soon=5+7=12"
+  },
+  "reports_profitability_net_positive": {
+    "status": "PASS",
+    "evidence": "Net result=\u20a864,405 (parsed 64405); db 90d collected=\u20a8682,086 expenses=\u20a8536,600"
+  },
+  "reports_margin_in_believable_band": {
+    "status": "PASS",
+    "evidence": "Margin=9% (parsed 9%); 90d db ratio expenses/revenue=0.79"
+  },
+  "demo_reset_restores_exact_deterministic_seed": {
+    "status": "PASS",
+    "evidence": "mutationApplied=True deepEqualAfterReset=True mutationGone=True payments now=250 pristine=250"
+  },
+  "mobile_no_horizontal_overflow": {
+    "status": "PASS",
+    "evidence": "/:scrollW=390; /payments:scrollW=390; /equipment:scrollW=390"
+  },
+  "mobile_banner_compact": {
+    "status": "PASS",
+    "evidence": "height=42px (\u226452) copyVisible=False demoLabel=True resetBtn=True"
+  },
+  "mobile_topbar_density": {
+    "status": "PASS",
+    "evidence": "globalSearchBtn=True quickActionsHidden=True"
+  },
+  "mobile_payment_modal_fits_viewport": {
+    "status": "PASS",
+    "evidence": "modal=(370, 743) at (10,25) confirmVisible=True"
+  },
+  "tablet_no_horizontal_overflow": {
+    "status": "PASS",
+    "evidence": "/:scrollW=768 at 768 viewport"
+  },
+  "console_errors_zero": {
+    "status": "PASS",
+    "evidence": "0 console error(s): []"
+  }
+}

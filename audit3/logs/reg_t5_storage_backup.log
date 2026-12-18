@@ -1,0 +1,15 @@
+[PASS] sto_successive_writes_persist: 3 successive saves → refresh: db='Iron Works Fitness III', ui='Iron Works Fitness III'
+[PASS] sto_export_backup_valid: download=tw-fitness-backup-2026-12-15.json, bytes=1075513, version=1, members=68, invoices=134, core collections are arrays=True
+[PASS] sto_restore_valid_roundtrip: toast='Backup restored\nAll data was replaced with the backup contents.', alert='', data identical=True (members 68→68)
+[PASS] sto_restore_invalid_json: alert='File is not valid JSON.'; data unchanged=True
+[PASS] sto_restore_version_too_new: alert='Backup version 99 is newer than supported (1).'; data unchanged=True
+[PASS] sto_restore_missing_collection: alert='Backup is missing the "expenses" collection.'; data unchanged=True
+[PASS] sto_restore_orphan_records: alert='1 membership(s) reference members that do not exist.'; data unchanged=True
+[PASS] sto_malformed_record_tolerated: member missing firstName still renders list=True; console errors so far=[]
+[PASS] sto_unsupported_version_seed_fallback: version after reload=1, members=68 (seed=68), gymName='TW Fitness Management', app rendered=True
+[PASS] sto_quota_failure_graceful_recovery: app stayed alive=True; console logged quota error=True; visible error toast=True; success toast suppressed=True; form shows persisted value (ui='TW Fitness Management' base='TW Fitness Management'); after adapter recovery+refresh value still last-good=True (db='TW Fitness Management')
+[PASS] sto_interrupted_write_recovery: truncated storage → reload: valid db restored=True, members=68, rendered=True
+[PASS] sto_reset_demo_restores_seed: gymName 'TW Fitness Management' (seed='TW Fitness Management'), members=68, toast='Demo data reset\nOriginal fictional dataset restored.'
+[PASS] sto_console_errors_zero: errors (excluding simulated quota line)=[]
+
+==== 13/13 checks passed ====

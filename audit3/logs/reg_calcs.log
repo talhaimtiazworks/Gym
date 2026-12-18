@@ -1,0 +1,26 @@
+[PASS] overview_total_members: expected=68 ui=68 
+[PASS] overview_active_members: expected=49 ui=49 
+[PASS] overview_expiring_soon: expected=8 ui=8 
+[PASS] overview_todays_attendance: expected=26 ui=26 
+[PASS] overview_monthly_revenue: expected=249344 ui=249344 
+[PASS] overview_outstanding: expected=200900 ui=200900 
+[PASS] overview_retention_pct: expected=78.7 ui=78.7 (cohort=47, retained=37)
+[PASS] payments_collected_month: expected=249344 ui=249344 
+[PASS] payments_outstanding: expected=200900 ui=200900 
+[PASS] payments_overdue_count: expected=19 ui=19 
+[PASS] payments_overdue_risk: expected=199200 ui=199200 
+[PASS] expenses_this_month: expected=153700 ui=153700 
+[PASS] attendance_todays_checkins: expected=26 ui=26 
+[PASS] attendance_in_gym_now: expected=17 ui=17 
+[PASS] trainer_workload_percent: expected={'Bilal Ahmed': 14, 'Nadia Khan': 10, 'Usman Tariq': 11, 'Zara Sheikh': 16, 'Hamza Iqbal': 9, 'Ayesha Noor': 12, 'Faisal Mehmood': 7, 'Sana Yousaf': 0} ui={'Bilal Ahmed': 14, 'Nadia Khan': 10, 'Usman Tariq': 11, 'Zara Sheikh': 16, 'Hamza Iqbal': 9, 'Ayesha Noor': 12, 'Faisal Mehmood': 7, 'Sana Yousaf': 0} mismatches={}
+[PASS] trainers_classes_this_week_kpi: expected=37 ui=37 (shared Mon..Sun calendar week 2026-12-14..2026-12-20 — FC2 unified definition)
+[PASS] trainers_pt_upcoming: expected=24 ui=24 
+[PASS] classes_this_week_count: expected=37 ui=37 (Mon 2026-12-14..Sun 2026-12-20)
+[PASS] class_seat_pills_spotcheck: expected=0 mismatches in first 10 rows ui=0 mismatches []
+[PASS] reports_attendance_total_visits: expected=1060 ui=1060 range 2026-09-01..2026-12-15
+[PASS] reports_revenue_in_range: expected=746705 ui=746705 range 2026-09-01..2026-12-15
+[PASS] reports_profit_margin_pct: expected=9 ui=9 revenue=746705 expenses=682300 net=64405
+[PASS] member_outstanding_balance: expected=28000 ui=28000 member=Hamza Khattak
+
+Saved /home/user/tw-fitness-management/scripts/audit_calcs_result.json
+FAILURES: none

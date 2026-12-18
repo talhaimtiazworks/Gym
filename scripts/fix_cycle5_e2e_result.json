@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "name": "fc5_modal_initial_focus",
+      "status": "PASS",
+      "evidence": "activeElement={'tag': 'DIV', 'cls': 'modal modal-lg', 'inModal': True} (expect focus moved into the dialog)"
+    },
+    {
+      "name": "fc5_modal_background_inert",
+      "status": "PASS",
+      "evidence": "#root inert while modal open=True"
+    },
+    {
+      "name": "fc5_modal_tab_contained",
+      "status": "PASS",
+      "evidence": "focus escaped dialog during 14\u00d7Tab=False"
+    },
+    {
+      "name": "fc5_modal_shift_tab_contained",
+      "status": "PASS",
+      "evidence": "focus escaped dialog during 14\u00d7Shift+Tab=False"
+    },
+    {
+      "name": "fc5_modal_typing_works",
+      "status": "PASS",
+      "evidence": "value='FC5 Focus Probe'"
+    },
+    {
+      "name": "fc5_modal_escape_closes",
+      "status": "PASS",
+      "evidence": "modal count after Escape=0"
+    },
+    {
+      "name": "fc5_modal_focus_restored",
+      "status": "PASS",
+      "evidence": "focus after close={'tag': 'BUTTON', 'cls': 'btn', 'inModal': False} (expect the trigger button)"
+    },
+    {
+      "name": "fc5_modal_inert_removed",
+      "status": "PASS",
+      "evidence": "#root inert after close=False"
+    },
+    {
+      "name": "fc5_modal_open_close_cycles",
+      "status": "PASS",
+      "evidence": "cycle1:in=True out_btn=True; cycle2:in=True out_btn=True; cycle3:in=True out_btn=True"
+    },
+    {
+      "name": "fc5_modal_nested_opens",
+      "status": "PASS",
+      "evidence": "class detail modal opened"
+    },
+    {
+      "name": "fc5_modal_nested_topmost_focus",
+      "status": "PASS",
+      "evidence": "modals=2 focus={'tag': 'DIV', 'cls': 'modal modal-sm', 'inModal': True} (expect confirm dialog focused)"
+    },
+    {
+      "name": "fc5_modal_nested_tab_topmost_only",
+      "status": "PASS",
+      "evidence": "focus escaped the topmost confirm dialog=False"
+    },
+    {
+      "name": "fc5_modal_nested_escape_scope",
+      "status": "PASS",
+      "evidence": "modals left=1 (expect 1=parent), overlay classes=['modal-overlay']"
+    },
+    {
+      "name": "fc5_modal_nested_parent_interactive",
+      "status": "PASS",
+      "evidence": "parent cancel button still present/visible=True"
+    },
+    {
+      "name": "fc5_modal_nested_focus_restored_to_parent",
+      "status": "PASS",
+      "evidence": "focus after confirm closed={'tag': 'BUTTON', 'cls': 'btn btn-secondary btn-sm', 'inModal': True} (expect back inside parent modal)"
+    },
+    {
+      "name": "fc5_modal_parent_escape_closes",
+      "status": "PASS",
+      "evidence": "modal count=0"
+    },
+    {
+      "name": "fc5_labels_member_form",
+      "status": "PASS",
+      "evidence": "member form controls={'total': 15, 'labeled': 15, 'unnamed': []}"
+    },
+    {
+      "name": "fc5_labels_unique_ids",
+      "status": "PASS",
+      "evidence": "duplicate ids=[]"
+    },
+    {
+      "name": "fc5_labels_click_focuses_control",
+      "status": "PASS",
+      "evidence": "label click \u2192 {'for': 'fr1', 'target_found': True, 'focused': True, 'labels_of_target': 1}"
+    },
+    {
+      "name": "fc5_labels_payment_form",
+      "status": "PASS",
+      "evidence": "payment form controls={'total': 8, 'labeled': 8, 'unnamed': []}"
+    },
+    {
+      "name": "fc5_labels_settings_form",
+      "status": "PASS",
+      "evidence": "settings controls={'total': 12, 'labeled': 12, 'unnamed': []}"
+    },
+    {
+      "name": "fc5_a11y_unlabeled_controls_named",
+      "status": "PASS",
+      "evidence": "controls lacking accessible name=[]"
+    },
+    {
+      "name": "fc5_time_khi_ny_pairing",
+      "status": "PASS",
+      "evidence": "NY browser/KHI gym: rows_on_date=[{'date': 'Dec 15, 2026', 'checkin': '12:30 AM'}] matched=[{'date': 'Dec 15, 2026', 'checkin': '12:30 AM'}] leaked_ny_time=[]"
+    },
+    {
+      "name": "fc5_time_utc_browser_ny_gym",
+      "status": "PASS",
+      "evidence": "UTC browser/NY gym: rows_on_date=[{'date': 'Dec 15, 2026', 'checkin': '12:45 PM'}] matched=[{'date': 'Dec 15, 2026', 'checkin': '12:45 PM'}] (expect 12:45 PM)"
+    },
+    {
+      "name": "fc5_time_midnight_boundary",
+      "status": "PASS",
+      "evidence": "midnight rows=[{'date': 'Dec 15, 2026', 'checkin': '12:30 AM'}] matched=[{'date': 'Dec 15, 2026', 'checkin': '12:30 AM'}] (UTC Dec 14 19:30 must show KHI Dec 15 12:30 AM)"
+    },
+    {
+      "name": "fc5_time_dst_transition",
+      "status": "PASS",
+      "evidence": "DST rows={'oct31': ['11:30 PM'], 'nov1': ['01:30 AM', '12:30 AM']} (expect Oct31 11:30 PM EDT | Nov1 12:30 AM EDT | Nov1 01:30 AM EST)"
+    },
+    {
+      "name": "fc5_flash_single_expires_normally",
+      "status": "PASS",
+      "evidence": "visible_at_600ms=True still_visible_at_5s=False (expect gone)"
+    },
+    {
+      "name": "fc5_flash_rapid_sequence_visible",
+      "status": "PASS",
+      "evidence": "['Check-in rejected\\n\\nMembe'|'Check-in rejected\\n\\nMembe'|'Unknown member\\n\\nNo membe'] | ['Check-in rejected\\n\\nMembe'|'Check-in rejected\\n\\nMembe'|'Unknown member\\n\\nNo membe'] | ['Check-in rejected\\n\\nMembe'|'Check-in rejected\\n\\nMembe'|'Unknown member\\n\\nNo membe']"
+    },
+    {
+      "name": "fc5_flash_second_message_full_window",
+      "status": "PASS",
+      "evidence": "at ~T0+4700 (past flash1's T0+4200): count=1 text='Unknown member\\n\\nNo member matc' \u2014 stale timer would have wiped it"
+    },
+    {
+      "name": "fc5_unknown_id_fresh_station",
+      "status": "PASS",
+      "evidence": "fresh-station flash='Unknown member\\n\\nNo member matches \u201cTW-9999\u201d. Check the member ID and t' meta={'role': 'status', 'live': 'polite'}"
+    },
+    {
+      "name": "fc5_unknown_id_accessible_live_region",
+      "status": "PASS",
+      "evidence": "flash container={'role': 'status', 'live': 'polite'}"
+    },
+    {
+      "name": "fc5_unknown_id_repeated_updates",
+      "status": "PASS",
+      "evidence": "second attempt text='Unknown member\\n\\nNo member matches \u201cTW-9998\u201d. Check the member ID and t'"
+    },
+    {
+      "name": "fc5_unknown_id_then_success",
+      "status": "PASS",
+      "evidence": "success/rejection after invalid='Check-in rejected\\n\\nMember already has an open visit. Check them out fi'"
+    },
+    {
+      "name": "fc5_unknown_id_empty_noop",
+      "status": "PASS",
+      "evidence": "empty-ID attempt flash count=0 (expect 0, silent no-op)"
+    },
+    {
+      "name": "fc5_flash_navigation_reset",
+      "status": "PASS",
+      "evidence": "before_nav=1 other_page=0 back=0 (expect 1/0/0)"
+    },
+    {
+      "name": "fc5_console_errors_zero",
+      "status": "PASS",
+      "evidence": "errors=[]"
+    }
+  ],
+  "failures": []
+}

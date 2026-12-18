@@ -1,0 +1,22 @@
+[PASS] week_trainers_kpi_calendar_week: KPI=37 db[ 2026-12-14..2026-12-20 non-archived ]=37 foot='Mon–Sun calendar week'
+[PASS] week_classes_header_agrees_with_trainers: Classes header=37 Trainers KPI=37 db=37 currentWeekBadge=True
+[PASS] week_pt_kpi_calendar_week: PT KPI=27 db non-cancelled [ 2026-12-14..2026-12-20 ]=27
+[PASS] week_shared_definition_evidence: trainers=37 classes=37 db=37; window 2026-12-14 (Mon) → 2026-12-20 (Sun)
+[PASS] renewals_tracked_on_plans: renewedFromId subscriptions in seed = 60
+[PASS] renewals_kpi_from_records: Plans 'Renewals tracked'=60 db renewedFromId=60
+[PASS] renewal_lineage_visible_on_profile: member=mem_001 lineageLabels=2 timelineItems=3 memberSubscriptions=3
+[PASS] renewal_invoice_history_consistent: renewal invoices=63 allAmountPaidWithinTotal=True
+[PASS] equipment_table_shows_past_due_dates: table danger (past-due date) badges=5 db overdue=5
+[PASS] equipment_overdue_alerts_visible_not_hidden: section 'overdue since' items=5 db overdue=5 of 28 assets
+[PASS] equipment_due_soon_reminders_visible: section total=12 db overdue+soon=5+7=12
+[PASS] reports_profitability_net_positive: Net result=₨64,405 (parsed 64405); db 90d collected=₨682,086 expenses=₨536,600
+[PASS] reports_margin_in_believable_band: Margin=9% (parsed 9%); 90d db ratio expenses/revenue=0.79
+[PASS] demo_reset_restores_exact_deterministic_seed: mutationApplied=True deepEqualAfterReset=True mutationGone=True payments now=250 pristine=250
+[PASS] mobile_no_horizontal_overflow: /:scrollW=390; /payments:scrollW=390; /equipment:scrollW=390
+[PASS] mobile_banner_compact: height=42px (≤52) copyVisible=False demoLabel=True resetBtn=True
+[PASS] mobile_topbar_density: globalSearchBtn=True quickActionsHidden=True
+[PASS] mobile_payment_modal_fits_viewport: modal=(370, 743) at (10,25) confirmVisible=True
+[PASS] tablet_no_horizontal_overflow: /:scrollW=768 at 768 viewport
+[PASS] console_errors_zero: 0 console error(s): []
+
+==== 20/20 checks passed ====

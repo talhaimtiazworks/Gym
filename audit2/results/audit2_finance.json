@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "fin_allocation_invariant": {
+      "status": "PASS",
+      "evidence": "all 134 non-void invoices: \u03a3received == amountPaid; violations=[]"
+    },
+    "fin_no_over_allocation": {
+      "status": "PASS",
+      "evidence": "over-allocated invoices=[]"
+    },
+    "fin_revenue_collected_only": {
+      "status": "PASS",
+      "evidence": "all-time paid=\u20a82,068,629; this-month paid=\u20a8249,344; pending+failed excluded=\u20a88,100 (3 pending, 0 failed)"
+    },
+    "fin_default_range_books": {
+      "status": "PASS",
+      "evidence": "range 2026-09-01..2026-12-15: revenue=\u20a8746,705 expenses=\u20a8682,300 net=\u20a864,405 margin=9%"
+    },
+    "fin_member_outstanding_computable": {
+      "status": "PASS",
+      "evidence": "\u03a3 member outstanding=\u20a8200,900 == invoice outstanding=\u20a8200,900; top=[('mem_005', '\u20a828,000'), ('mem_007', '\u20a828,000'), ('mem_013', '\u20a828,000')]"
+    },
+    "ui_overview_kpis_match_records": {
+      "status": "PASS",
+      "evidence": "UI total=68/68 active=49/49 expiring=8/8 revenue=\u20a8249,344/\u20a8249,344 outstanding=\u20a8200,900/\u20a8200,900"
+    },
+    "ui_payments_kpis_match_records": {
+      "status": "PASS",
+      "evidence": "collected=\u20a8249,344/\u20a8249,344 outstanding=\u20a8200,900/\u20a8200,900 overdue=19/19 riskFoot='\u20a8199,200 at risk' expectedRisk=\u20a8199,200"
+    },
+    "ui_open_invoices_present": {
+      "status": "PASS",
+      "evidence": "open invoice rows visible=12 (db open=20)"
+    },
+    "ui_expenses_month_match": {
+      "status": "PASS",
+      "evidence": "UI=\u20a8153,700 records=\u20a8153,700"
+    },
+    "ui_reports_revenue_total": {
+      "status": "PASS",
+      "evidence": "UI Collected=\u20a8746,705 independent=\u20a8746,705 range=2026-09-01..2026-12-15"
+    },
+    "ui_reports_expenses_total": {
+      "status": "PASS",
+      "evidence": "UI=\u20a8682,300 independent=\u20a8682,300"
+    },
+    "ui_reports_profitability_consistent": {
+      "status": "PASS",
+      "evidence": "UI rev=\u20a8746,705 exp=\u20a8682,300 net=\u20a864,405 margin=9% | independent rev=\u20a8746,705 exp=\u20a8682,300 net=\u20a864,405"
+    },
+    "ui_reports_outstanding": {
+      "status": "PASS",
+      "evidence": "UI total=\u20a8200,900/\u20a8200,900 open=20/20"
+    },
+    "ui_reports_attendance": {
+      "status": "PASS",
+      "evidence": "UI=1060 independent=1060"
+    },
+    "ui_reports_growth": {
+      "status": "PASS",
+      "evidence": "UI=68 db=68"
+    },
+    "flow_multi_payment_partial_then_paid": {
+      "status": "PASS",
+      "evidence": "step1 partial \u20a811,200 (persisted after refresh=True); step2 paid total=\u20a828,000/\u20a828,000 linked=2"
+    },
+    "flow_reversal_drops_allocation": {
+      "status": "PASS",
+      "evidence": "after AUD2-P1\u2192pending: amountPaid=\u20a816,800 expected=\u20a816,800 status=partial; standalone payment stored=True"
+    },
+    "flow_reversal_persists_refresh": {
+      "status": "PASS",
+      "evidence": "after reload amountPaid=\u20a816,800"
+    },
+    "flow_overpay_blocked_state_intact": {
+      "status": "PASS",
+      "evidence": "error=\"Payment exceeds this invoice's remaining balance \u2014 \u20a811,200 still due.\" payments unchanged=True amountPaid=\u20a816,800"
+    },
+    "flow_edit_payment_recomputes_invoice": {
+      "status": "PASS",
+      "evidence": "P2 edited to \u20a817,300; invoice amountPaid=\u20a817,300 expected=\u20a817,300 auditEntries=1"
+    },
+    "flow_kpi_outstanding_tracks_records": {
+      "status": "PASS",
+      "evidence": "KPI=\u20a8183,600 recomputed from mutated records=\u20a8183,600 (was \u20a8200,900)"
+    },
+    "flow_no_invoice_payment_no_side_effects": {
+      "status": "PASS",
+      "evidence": "invoices byte-identical after standalone payment"
+    },
+    "fin_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "0 errors: []"
+    }
+  },
+  "failures": []
+}

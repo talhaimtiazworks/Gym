@@ -1,0 +1,246 @@
+{
+  "p0_fixture_partial_invoice": {
+    "status": "PASS",
+    "evidence": "TW-INV-1082: total=24000 amountPaid=14400 balance=9600 (>4000 dynamic fixture)"
+  },
+  "p0_kpi_baseline": {
+    "status": "PASS",
+    "evidence": "KPI=\u20a8200,900 db\u03a3=\u20a8200,900 collected=249344"
+  },
+  "p0_partial_4000_reduces_outstanding": {
+    "status": "PASS",
+    "evidence": "amountPaid=18400 status=partial balance=5600 (fixture paid0=14400 balance0=9600) payment=linked"
+  },
+  "p0_kpi_reflects_payment": {
+    "status": "PASS",
+    "evidence": "Outstanding=\u20a8196,900 (expect \u20a8196,900), Collected=\u20a8253,344 (expect \u20a8253,344)"
+  },
+  "p0_allocation_survives_refresh": {
+    "status": "PASS",
+    "evidence": "after reload amountPaid=18400 status=partial KPI=\u20a8196,900"
+  },
+  "p0_overpayment_blocked_state_unchanged": {
+    "status": "PASS",
+    "evidence": "error=\"Payment exceeds this invoice's remaining balance \u2014 \u20a85,600 still due.\" modalOpen=True payments=251 (was 251) amountPaid=18400"
+  },
+  "p0_remaining_payment_marks_paid": {
+    "status": "PASS",
+    "evidence": "amountPaid=24000 status=paid KPI outstanding=\u20a8191,300 collected=\u20a8258,944 (expected collected 258944)"
+  },
+  "p0_full_payment_marks_paid": {
+    "status": "PASS",
+    "evidence": "TW-INV-1022: amountPaid=3500/3500 status=paid"
+  },
+  "p0_two_payments_one_invoice": {
+    "status": "PASS",
+    "evidence": "after1st: partial/14000=OK; after2nd: amountPaid=28000 status=paid linkedPayments=2"
+  },
+  "p0_payment_on_already_partial_invoice": {
+    "status": "PASS",
+    "evidence": "14000 on partial 28000-invoice \u2192 amountPaid 14000, balance 14000 (prior allocation kept)"
+  },
+  "p0_edit_payment_recomputes_invoice": {
+    "status": "PASS",
+    "evidence": "amountPaid=2500 status=partial balance=4000 auditEntries=1 afterRefresh=2500"
+  },
+  "p0_reverse_payment_drops_allocation_record_kept": {
+    "status": "PASS",
+    "evidence": "amountPaid=0 status=issued balance=6500 paymentRowStatus=pending (row preserved=True)"
+  },
+  "p0_no_invoice_payment_touches_nothing": {
+    "status": "PASS",
+    "evidence": "payment.invoiceId=None invoicesUnchanged=True"
+  },
+  "p0_reports_reflect_payments": {
+    "status": "PASS",
+    "evidence": "Reports 'Total outstanding'=\u20a8159,800 expected=\u20a8159,800 (pristine \u20a8200,900 \u2212 41100 of payments)"
+  },
+  "p1a_owner_selection": {
+    "status": "PASS",
+    "evidence": "pill=Owner stored=owner"
+  },
+  "p1a_owner_navigation": {
+    "status": "PASS",
+    "evidence": "/settings:OK, /expenses:OK, /payments:OK"
+  },
+  "p1a_owner_refresh_keeps_role": {
+    "status": "PASS",
+    "evidence": "after reload pill=Owner stored=owner"
+  },
+  "p1a_owner_deeplink_keeps_role_and_access": {
+    "status": "PASS",
+    "evidence": "direct /settings \u2192 pill=Owner stored=owner"
+  },
+  "p1a_owner_nav_visibility": {
+    "status": "PASS",
+    "evidence": "hidden=[]\u2192absent shown=['/settings', '/expenses', '/payments']\u2192present"
+  },
+  "p1a_owner_account_menu_settings": {
+    "status": "PASS",
+    "evidence": "settings item=present (expected present)"
+  },
+  "p1a_manager_selection": {
+    "status": "PASS",
+    "evidence": "pill=Manager stored=manager"
+  },
+  "p1a_manager_navigation": {
+    "status": "PASS",
+    "evidence": "/settings:OK, /expenses:OK, /payments:OK"
+  },
+  "p1a_manager_refresh_keeps_role": {
+    "status": "PASS",
+    "evidence": "after reload pill=Manager stored=manager"
+  },
+  "p1a_manager_deeplink_keeps_role_and_access": {
+    "status": "PASS",
+    "evidence": "direct /settings \u2192 pill=Manager stored=manager"
+  },
+  "p1a_manager_nav_visibility": {
+    "status": "PASS",
+    "evidence": "hidden=[]\u2192absent shown=['/settings', '/expenses', '/payments']\u2192present"
+  },
+  "p1a_manager_account_menu_settings": {
+    "status": "PASS",
+    "evidence": "settings item=present (expected present)"
+  },
+  "p1a_receptionist_selection": {
+    "status": "PASS",
+    "evidence": "pill=Receptionist stored=receptionist"
+  },
+  "p1a_receptionist_navigation": {
+    "status": "PASS",
+    "evidence": "/payments:OK, /members:OK"
+  },
+  "p1a_receptionist_refresh_keeps_role": {
+    "status": "PASS",
+    "evidence": "after reload pill=Receptionist stored=receptionist"
+  },
+  "p1a_receptionist_deeplink_keeps_role_and_access": {
+    "status": "PASS",
+    "evidence": "direct /payments \u2192 pill=Receptionist stored=receptionist"
+  },
+  "p1a_receptionist_restricted_routes_blocked": {
+    "status": "PASS",
+    "evidence": "/settings:blocked, /expenses:blocked"
+  },
+  "p1a_receptionist_nav_visibility": {
+    "status": "PASS",
+    "evidence": "hidden=['/settings', '/expenses']\u2192absent shown=['/payments', '/members']\u2192present"
+  },
+  "p1a_receptionist_account_menu_settings": {
+    "status": "PASS",
+    "evidence": "settings item=absent (expected absent)"
+  },
+  "p1a_trainer_selection": {
+    "status": "PASS",
+    "evidence": "pill=Trainer stored=trainer"
+  },
+  "p1a_trainer_navigation": {
+    "status": "PASS",
+    "evidence": "/members:OK, /attendance:OK"
+  },
+  "p1a_trainer_refresh_keeps_role": {
+    "status": "PASS",
+    "evidence": "after reload pill=Trainer stored=trainer"
+  },
+  "p1a_trainer_deeplink_keeps_role_and_access": {
+    "status": "PASS",
+    "evidence": "direct /members \u2192 pill=Trainer stored=trainer"
+  },
+  "p1a_trainer_restricted_routes_blocked": {
+    "status": "PASS",
+    "evidence": "/settings:blocked, /payments:blocked"
+  },
+  "p1a_trainer_nav_visibility": {
+    "status": "PASS",
+    "evidence": "hidden=['/settings', '/payments', '/expenses', '/reports']\u2192absent shown=['/members', '/attendance']\u2192present"
+  },
+  "p1a_trainer_account_menu_settings": {
+    "status": "PASS",
+    "evidence": "settings item=absent (expected absent)"
+  },
+  "p1a_member_switch_to_portal": {
+    "status": "PASS",
+    "evidence": "url=http://localhost:5173/portal stored=member"
+  },
+  "p1a_member_portal_renders": {
+    "status": "PASS",
+    "evidence": "portal shows member context (Omar)"
+  },
+  "p1a_member_refresh_keeps_role": {
+    "status": "PASS",
+    "evidence": "after reload stored=member url=http://localhost:5173/portal"
+  },
+  "p1a_member_deeplink_portal": {
+    "status": "PASS",
+    "evidence": "stored=member member context=shown"
+  },
+  "p1a_member_restricted_overview": {
+    "status": "PASS",
+    "evidence": "/overview \u2192 http://localhost:5173/portal stored=member"
+  },
+  "p1a_member_restricted_settings": {
+    "status": "PASS",
+    "evidence": "/settings \u2192 http://localhost:5173/portal stored=member"
+  },
+  "p1a_member_restricted_payments": {
+    "status": "PASS",
+    "evidence": "/payments \u2192 http://localhost:5173/portal stored=member"
+  },
+  "p1a_member_exit_portal_returns_owner": {
+    "status": "PASS",
+    "evidence": "pill=Owner stored=owner"
+  },
+  "p1a_invalid_role_value_falls_back_owner": {
+    "status": "PASS",
+    "evidence": "stored='superuser' \u2192 pill=Owner storedAfter=None"
+  },
+  "p1a_corrupted_role_value_falls_back_owner": {
+    "status": "PASS",
+    "evidence": "stored='{broken-json' \u2192 pill=Owner storedAfter=None"
+  },
+  "p1b_owner_save_persists_state": {
+    "status": "PASS",
+    "evidence": "stored tagline='FIX-C1 OWNER PROBE'"
+  },
+  "p1b_owner_restore_original": {
+    "status": "PASS",
+    "evidence": "stored tagline='Everything your gym needs to operate, organized in one professional management system.'"
+  },
+  "p1b_manager_reaches_settings": {
+    "status": "PASS",
+    "evidence": "pill=Manager page renders settings"
+  },
+  "p1b_manager_save_persists_state": {
+    "status": "PASS",
+    "evidence": "stored tagline='FIX-C1 MANAGER PROBE'"
+  },
+  "p1b_receptionist_direct_url_blocked": {
+    "status": "PASS",
+    "evidence": "direct /settings \u2192 'Access restricted'"
+  },
+  "p1b_receptionist_nav_hidden": {
+    "status": "PASS",
+    "evidence": "Settings nav item absent"
+  },
+  "p1b_receptionist_account_menu_hidden": {
+    "status": "PASS",
+    "evidence": "Settings menu item present=False"
+  },
+  "p1b_trainer_direct_url_blocked_and_state_unchanged": {
+    "status": "PASS",
+    "evidence": "denied=True settingsUnchanged=True gymName='TW Fitness Management'"
+  },
+  "p1b_member_redirected_to_portal": {
+    "status": "PASS",
+    "evidence": "/settings as Member \u2192 http://localhost:5173/portal"
+  },
+  "p1b_no_unauthorized_state_mutation": {
+    "status": "PASS",
+    "evidence": "settings before={\"address\": \"24-B Main Boulevard, Gulberg III, Lahore, Pakis\u2026 after={\"address\": \"24-B Main Boulevard, Gulberg III, Lahore, Pakis\u2026 equal=True"
+  },
+  "console_errors_zero": {
+    "status": "PASS",
+    "evidence": "0 console error(s): []"
+  }
+}

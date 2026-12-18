@@ -1,0 +1,110 @@
+{
+  "S1_expires_today": {
+    "status": "PASS",
+    "evidence": "'Welcome aboard!\\n\\nOmar Siddiqui \u00b7 checked in at 05:02 PM (manual)'",
+    "expected": "Check-in allowed (membership valid through its end date)",
+    "actual": "'Welcome aboard!\\n\\nOmar Siddiqui \u00b7 checked in at 05:02 PM (manual)'"
+  },
+  "S2_expired_yesterday": {
+    "status": "PASS",
+    "evidence": "'Check-in rejected\\n\\nMembership expired on 2026-12-14. Renew to allow check-in.'",
+    "expected": "Check-in blocked with 'Membership expired on <date>' reason",
+    "actual": "'Check-in rejected\\n\\nMembership expired on 2026-12-14. Renew to allow check-in.'"
+  },
+  "S3_frozen_checkin": {
+    "status": "PASS",
+    "evidence": "'Check-in rejected\\n\\nMembership is frozen. Unfreeze before check-in.'",
+    "expected": "Blocked with 'Membership is frozen' reason",
+    "actual": "'Check-in rejected\\n\\nMembership is frozen. Unfreeze before check-in.'"
+  },
+  "S4_renew_before_expiry": {
+    "status": "PASS",
+    "evidence": "start=2027-01-03 (old end 2027-01-02+1), renewedFromId=sub_00003, old.status=expired, new end=2027-02-02, subs 128->129, payments +1, invoices +1, toast='Membership renewed\\nMonthly \u00b7 valid until 2027-02-02'",
+    "expected": "Renewal starts day after current expiry; old sub preserved (expired); invoice+payment recorded; chain via renewedFromId",
+    "actual": "see evidence"
+  },
+  "S5_renew_after_expiry": {
+    "status": "PASS",
+    "evidence": "start=2026-12-15, member.status=active, new end=2027-01-14, sub.status=active",
+    "expected": "Renewal starts today; member becomes active with future expiry",
+    "actual": "see evidence"
+  },
+  "S6_partial_payment": {
+    "status": "PASS",
+    "evidence": "invoice TW-INV-1003: balance 1700 -> 850 (paid 850), inv.status=partial, new payment status=paid, toast='Payment recorded\\n\u20a8850 \u00b7 Omar Siddiqui'",
+    "expected": "Payment of 850 allocated; balance reduced to 850; status partial",
+    "actual": "see evidence"
+  },
+  "S7_multiple_open_invoices": {
+    "status": "PASS",
+    "evidence": "member Danish Hashmi has 2 open invoices; expected outstanding sum=14400; profile shows Outstanding card=True; created_via_renewal=False; payments page open invoices text present=True",
+    "expected": "Outstanding aggregates all open invoices for the member",
+    "actual": "see evidence"
+  },
+  "S8_unpaid_invoice_revenue": {
+    "status": "PASS",
+    "evidence": "UI collected=249344, independent sum(paid payments this month)=249344, open invoice balances (must NOT be in revenue)=200900",
+    "expected": "Collected KPI == sum of paid payments only; unpaid invoices excluded",
+    "actual": "UI 249344 vs records 249344"
+  },
+  "S9_pt_overlap": {
+    "status": "PASS",
+    "evidence": "existing appt 2026-12-16 19:30-20:30 trainer=tr_04; new appointments added=0; toast='Scheduling conflict\\nTrainer already booked 7:30 PM\u20138:30 PM with Nimra Baig on this date.'",
+    "expected": "Overlapping booking rejected with conflict message; no record created",
+    "actual": "added=0, toast='Scheduling conflict\\nTrainer already booked 7:30 PM\u20138:30 PM with Nimra Baig on this date.'"
+  },
+  "S10_full_class_waitlist": {
+    "status": "PASS",
+    "evidence": "class 'Cardio Blast' 6/20 seats (capacity_fixture=True); booking status=waitlist; toast='Class full \u2014 added to waitlist\\nClass is full \u2014 member added to waitlist.'",
+    "expected": "Booking created with status waitlist + warning toast",
+    "actual": "status=waitlist"
+  },
+  "S11_waitlist_promotion": {
+    "status": "PASS",
+    "evidence": "removed victim booking=True; waiter 'Omar Siddiqui' status now=booked",
+    "expected": "Removing a confirmed booking auto-promotes first waitlisted member to booked",
+    "actual": "waiter status=booked"
+  },
+  "S12_delete_member_financials": {
+    "status": "PASS",
+    "evidence": "member removed=True; payments kept (5)=True; invoices kept (3)=True; payments page rows=32; toast=''",
+    "expected": "Member gone; all payments/invoices retained; payments page still renders",
+    "actual": "member_gone=True, pays_kept=True, invs_kept=True"
+  },
+  "S13_backup_lifecycle": {
+    "status": "PASS",
+    "evidence": "{\"invalid_imports\": {\"invalid_json\": {\"error_text\": \"File is not valid JSON.\", \"db_unchanged\": true}, \"future_version\": {\"error_text\": \"Backup version 999 is newer than supported (1).\", \"db_unchanged\": true}, \"missing_collection\": {\"error_text\": \"Backup is missing the \\\"expenses\\\" collection.\", \"db_unchanged\": true}, \"orphan_subscription\": {\"error_text\": \"Restore failed\\n1 membership(s) reference members that do not exist.\", \"db_unchanged\": true}}, \"valid_restore\": {\"marker_created_count\": 69, \"marker_gone\": true, \"count_restored\": true, \"toast\": \"Backup restored\\nAll data was replaced with the backup contents.\"}}",
+    "expected": "All invalid backups rejected with message and no data change; valid backup fully restores",
+    "actual": "see evidence"
+  },
+  "S14_refresh_mid_operation": {
+    "status": "PASS",
+    "evidence": "members 68->68; draft persisted=False; modal reopened=False; app loaded cleanly",
+    "expected": "No partial record persisted; app reloads cleanly (draft lost \u2014 demo behaviour)",
+    "actual": "n 68->68, draft=False"
+  },
+  "P1_refresh_after_create": {
+    "status": "PASS",
+    "evidence": "members after create=69, after refresh=69, present=True",
+    "expected": "Created member survives refresh",
+    "actual": "69 -> 69"
+  },
+  "P2_successive_updates": {
+    "status": "PASS",
+    "evidence": "added=3, expenses now=53, after refresh=53",
+    "expected": "All successive writes persist",
+    "actual": "53 vs 53"
+  },
+  "P3_demo_reset": {
+    "status": "PASS",
+    "evidence": "members=68; 'Persist' gone=True; expenses back to seed=50",
+    "expected": "Reset restores pristine seed (68 members) and removes all custom records",
+    "actual": "members=68"
+  },
+  "P4_quota_reliability": {
+    "status": "INFO",
+    "evidence": "db size=745850 bytes (728 KB); filler insert error=None; quota probe=ok; mutation persisted (in-memory, after reload)=(True, True)",
+    "expected": "Note behaviour under quota pressure (silent write failure is a demo risk)",
+    "actual": "see evidence"
+  }
+}

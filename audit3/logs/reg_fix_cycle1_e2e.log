@@ -1,0 +1,63 @@
+[PASS] p0_fixture_partial_invoice: TW-INV-1082: total=24000 amountPaid=14400 balance=9600 (>4000 dynamic fixture)
+[PASS] p0_kpi_baseline: KPI=₨200,900 dbΣ=₨200,900 collected=249344
+[PASS] p0_partial_4000_reduces_outstanding: amountPaid=18400 status=partial balance=5600 (fixture paid0=14400 balance0=9600) payment=linked
+[PASS] p0_kpi_reflects_payment: Outstanding=₨196,900 (expect ₨196,900), Collected=₨253,344 (expect ₨253,344)
+[PASS] p0_allocation_survives_refresh: after reload amountPaid=18400 status=partial KPI=₨196,900
+[PASS] p0_overpayment_blocked_state_unchanged: error="Payment exceeds this invoice's remaining balance — ₨5,600 still due." modalOpen=True payments=251 (was 251) amountPaid=18400
+[PASS] p0_remaining_payment_marks_paid: amountPaid=24000 status=paid KPI outstanding=₨191,300 collected=₨258,944 (expected collected 258944)
+[PASS] p0_full_payment_marks_paid: TW-INV-1022: amountPaid=3500/3500 status=paid
+[PASS] p0_two_payments_one_invoice: after1st: partial/14000=OK; after2nd: amountPaid=28000 status=paid linkedPayments=2
+[PASS] p0_payment_on_already_partial_invoice: 14000 on partial 28000-invoice → amountPaid 14000, balance 14000 (prior allocation kept)
+[PASS] p0_edit_payment_recomputes_invoice: amountPaid=2500 status=partial balance=4000 auditEntries=1 afterRefresh=2500
+[PASS] p0_reverse_payment_drops_allocation_record_kept: amountPaid=0 status=issued balance=6500 paymentRowStatus=pending (row preserved=True)
+[PASS] p0_no_invoice_payment_touches_nothing: payment.invoiceId=None invoicesUnchanged=True
+[PASS] p0_reports_reflect_payments: Reports 'Total outstanding'=₨159,800 expected=₨159,800 (pristine ₨200,900 − 41100 of payments)
+[PASS] p1a_owner_selection: pill=Owner stored=owner
+[PASS] p1a_owner_navigation: /settings:OK, /expenses:OK, /payments:OK
+[PASS] p1a_owner_refresh_keeps_role: after reload pill=Owner stored=owner
+[PASS] p1a_owner_deeplink_keeps_role_and_access: direct /settings → pill=Owner stored=owner
+[PASS] p1a_owner_nav_visibility: hidden=[]→absent shown=['/settings', '/expenses', '/payments']→present
+[PASS] p1a_owner_account_menu_settings: settings item=present (expected present)
+[PASS] p1a_manager_selection: pill=Manager stored=manager
+[PASS] p1a_manager_navigation: /settings:OK, /expenses:OK, /payments:OK
+[PASS] p1a_manager_refresh_keeps_role: after reload pill=Manager stored=manager
+[PASS] p1a_manager_deeplink_keeps_role_and_access: direct /settings → pill=Manager stored=manager
+[PASS] p1a_manager_nav_visibility: hidden=[]→absent shown=['/settings', '/expenses', '/payments']→present
+[PASS] p1a_manager_account_menu_settings: settings item=present (expected present)
+[PASS] p1a_receptionist_selection: pill=Receptionist stored=receptionist
+[PASS] p1a_receptionist_navigation: /payments:OK, /members:OK
+[PASS] p1a_receptionist_refresh_keeps_role: after reload pill=Receptionist stored=receptionist
+[PASS] p1a_receptionist_deeplink_keeps_role_and_access: direct /payments → pill=Receptionist stored=receptionist
+[PASS] p1a_receptionist_restricted_routes_blocked: /settings:blocked, /expenses:blocked
+[PASS] p1a_receptionist_nav_visibility: hidden=['/settings', '/expenses']→absent shown=['/payments', '/members']→present
+[PASS] p1a_receptionist_account_menu_settings: settings item=absent (expected absent)
+[PASS] p1a_trainer_selection: pill=Trainer stored=trainer
+[PASS] p1a_trainer_navigation: /members:OK, /attendance:OK
+[PASS] p1a_trainer_refresh_keeps_role: after reload pill=Trainer stored=trainer
+[PASS] p1a_trainer_deeplink_keeps_role_and_access: direct /members → pill=Trainer stored=trainer
+[PASS] p1a_trainer_restricted_routes_blocked: /settings:blocked, /payments:blocked
+[PASS] p1a_trainer_nav_visibility: hidden=['/settings', '/payments', '/expenses', '/reports']→absent shown=['/members', '/attendance']→present
+[PASS] p1a_trainer_account_menu_settings: settings item=absent (expected absent)
+[PASS] p1a_member_switch_to_portal: url=http://localhost:5173/portal stored=member
+[PASS] p1a_member_portal_renders: portal shows member context (Omar)
+[PASS] p1a_member_refresh_keeps_role: after reload stored=member url=http://localhost:5173/portal
+[PASS] p1a_member_deeplink_portal: stored=member member context=shown
+[PASS] p1a_member_restricted_overview: /overview → http://localhost:5173/portal stored=member
+[PASS] p1a_member_restricted_settings: /settings → http://localhost:5173/portal stored=member
+[PASS] p1a_member_restricted_payments: /payments → http://localhost:5173/portal stored=member
+[PASS] p1a_member_exit_portal_returns_owner: pill=Owner stored=owner
+[PASS] p1a_invalid_role_value_falls_back_owner: stored='superuser' → pill=Owner storedAfter=None
+[PASS] p1a_corrupted_role_value_falls_back_owner: stored='{broken-json' → pill=Owner storedAfter=None
+[PASS] p1b_owner_save_persists_state: stored tagline='FIX-C1 OWNER PROBE'
+[PASS] p1b_owner_restore_original: stored tagline='Everything your gym needs to operate, organized in one professional management system.'
+[PASS] p1b_manager_reaches_settings: pill=Manager page renders settings
+[PASS] p1b_manager_save_persists_state: stored tagline='FIX-C1 MANAGER PROBE'
+[PASS] p1b_receptionist_direct_url_blocked: direct /settings → 'Access restricted'
+[PASS] p1b_receptionist_nav_hidden: Settings nav item absent
+[PASS] p1b_receptionist_account_menu_hidden: Settings menu item present=False
+[PASS] p1b_trainer_direct_url_blocked_and_state_unchanged: denied=True settingsUnchanged=True gymName='TW Fitness Management'
+[PASS] p1b_member_redirected_to_portal: /settings as Member → http://localhost:5173/portal
+[PASS] p1b_no_unauthorized_state_mutation: settings before={"address": "24-B Main Boulevard, Gulberg III, Lahore, Pakis… after={"address": "24-B Main Boulevard, Gulberg III, Lahore, Pakis… equal=True
+[PASS] console_errors_zero: 0 console error(s): []
+
+==== 61/61 checks passed ====

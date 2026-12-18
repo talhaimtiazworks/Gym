@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "vis_no_h_overflow_390": {
+      "status": "PASS",
+      "evidence": "14 modules @ 390x844; overflowing=none"
+    },
+    "vis_mobile_bottom_nav": {
+      "status": "PASS",
+      "evidence": "visible=True, items=5, item heights=[49, 49, 49, 49, 49] (min 44px touch target)"
+    },
+    "vis_mobile_drawer_nav": {
+      "status": "PASS",
+      "evidence": "drawer opened=True, overlay=True, navigated to members=True, auto-closed=True"
+    },
+    "vis_mobile_banner": {
+      "status": "PASS",
+      "evidence": "banner visible=True; .hide-sm content displayed=False (FC2 hides banner copy/quick-actions on mobile)"
+    },
+    "vis_mobile_modal_fits_and_validation": {
+      "status": "PASS",
+      "evidence": "modal box={'x': 10, 'y': 25, 'width': 370, 'height': 743}, viewport=390x844, fits=True; field errors shown on empty submit=6"
+    },
+    "vis_empty_state_search": {
+      "status": "PASS",
+      "evidence": "rows after gibberish search=0; message='No members match these filters'"
+    },
+    "vis_notification_panel": {
+      "status": "PASS",
+      "evidence": "notif panel opens at 390=True"
+    },
+    "vis_no_h_overflow_430": {
+      "status": "PASS",
+      "evidence": "14 modules @ 430x932; overflowing=none"
+    },
+    "vis_no_h_overflow_768": {
+      "status": "PASS",
+      "evidence": "14 modules @ 768x1024; overflowing=none"
+    },
+    "vis_chrome_768": {
+      "status": "PASS",
+      "evidence": "bottom-nav visible=False (expect False >720px), sidebar visible=True"
+    },
+    "vis_no_h_overflow_1024": {
+      "status": "PASS",
+      "evidence": "14 modules @ 1024x768; overflowing=none"
+    },
+    "vis_chrome_1024": {
+      "status": "PASS",
+      "evidence": "bottom-nav visible=False (expect False >720px), sidebar visible=True"
+    },
+    "vis_no_h_overflow_1440": {
+      "status": "PASS",
+      "evidence": "14 modules @ 1440x900; overflowing=none"
+    },
+    "vis_chrome_1440": {
+      "status": "PASS",
+      "evidence": "bottom-nav visible=False (expect False >720px), sidebar visible=True"
+    },
+    "vis_page_transition_hook": {
+      "status": "PASS",
+      "evidence": ".route-fade wrapper present on route change=True"
+    },
+    "vis_console_errors_zero": {
+      "status": "PASS",
+      "evidence": "errors across 5x14 loads=[]"
+    }
+  },
+  "failures": []
+}

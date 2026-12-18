@@ -1,0 +1,39 @@
+[PASS] f4_plans_owner_nav_route: role=None (None=owner default), nav=True, create button=True, url=http://localhost:5173/plans
+[PASS] f4_plans_manager_allowed: nav=True, create button=True, role=manager
+[PASS] f4_plans_receptionist_denied: nav hidden=True, denied view=True, no create button=True
+[PASS] f4_plans_refresh_denied_stays: denied after refresh=True, back nav works=True
+[PASS] f4_plans_trainer_denied: nav hidden=True, denied view=True
+[PASS] f4_plans_member_redirect: url=http://localhost:5173/portal (member never reaches /plans)
+[PASS] f4_back_to_owner_setup: role=owner, url=http://localhost:5173/overview
+[PASS] f4_cancel_booked_waitlist_mix: detail=True, confirm copy mentions waitlist=True, class=cancelled, bookings={'booked': 0, 'waitlist': 0, 'cancelled': 4, 'attended': 1, 'no-show': 1}
+[PASS] f4_cancel_no_bookings: empty class status=cancelled
+[PASS] f4_cancel_history_preserved: attendance 1069→1069, crafted row kept=True, attended/no-show rows kept=True
+[PASS] f4_cancel_refresh_no_stale: stale active bookings on cancelled classes=0, cancelled class still on schedule (not deleted)=True
+[PASS] f4_cancel_counts_unchanged: week grid days 7→7, attendance rows 1069→1069
+[PASS] f4_portal_member_persists_refresh: auto-selected=mem_001, name on home=True
+[PASS] f4_portal_refresh_restores_identity: after refresh role=member, key=mem_001, still member home=True
+[PASS] f4_portal_navigation_keeps_identity: key=mem_001, name visible=True
+[PASS] f4_portal_exit_clears_selection: role=owner, key after exit=None, url=http://localhost:5173/overview
+[PASS] f4_portal_deep_link_selects: role=member, key=mem_002, name=True, param stripped=True
+[PASS] f4_portal_url_cannot_switch_member: valid-other id ignored=True, invalid id ignored=True
+[PASS] f4_portal_deep_link_invalid_login: login fallback=True, key=None, param stripped=True
+[PASS] f4_portal_switch_member: switched key=mem_002, picked='TH', showing picked member=True
+[PASS] f4_portal_stale_id_safe: stale id dropped → login=True, key cleared=None
+[PASS] f4_tz_settings_change_persist: default=Asia/Karachi, save toast=True, persisted after reload=America/New_York
+[PASS] f4_tz_invalid_setting_fallback: app booted with invalid zone=True, new console errors=[]
+[PASS] f4_tz_configured_beats_browser: browser=America/New_York configured=Asia/Karachi; UI=23, business-zone expected=23, UTC-slice count=26, discriminated from UTC bucketing=True, boundary=2026-12-14T19:30:00.000Z
+[PASS] f4_tz_attendance_surface: Attendance 'Today' KPI=23, business-zone expected=23
+[PASS] f4_tz_ny_context_console_clean: errors=[]
+[PASS] f4_tz_restored_default: time zone after restore=Asia/Karachi
+[PASS] f4_write_success_normal: success toast=True, persisted=True
+[PASS] f4_quota_settings_rejected: error toast=True, success suppressed=True, ui='FC4 Save OK', storage unchanged=True, after refresh still previous=True
+[PASS] f4_quota_payment_rejected: error toast=True, success suppressed=True, modal open=True, payments 250→250
+[PASS] f4_quota_member_rejected: error toast=True, success suppressed=True, modal open=True, stored firstName unchanged=True
+[PASS] f4_generic_error_rejected: error toast=True, success suppressed=True, storage unchanged=True
+[PASS] f4_write_recovery_after_unpatch: success toast after recovery=True, persisted=True
+[PASS] f4_export_available_after_failure: export button visible=True, download started=True
+[PASS] f4_quota_console_error_logged: console has write-failure log=True
+[PASS] f4_seed_deterministic_reload: members=68/68, ids identical across fresh seeds=True
+[PASS] f4_console_errors_zero: errors=[]
+
+==== 37/37 checks passed ====

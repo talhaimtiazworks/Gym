@@ -1,0 +1,159 @@
+{
+  "audit": "TW Fitness Management — Independent QA Audit 2 (post Fix-Cycle-2 demo readiness)",
+  "date": "2026-12-13",
+  "scope": "Current application after FC1+FC2, audited independently. No application code, design, or seed data was modified during this audit.",
+  "summary": {
+    "total_checks": 123,
+    "passed": 122,
+    "failed": 1,
+    "failures_are_confirmed_defects": 1,
+    "screenshots": 79,
+    "findings_total": 6,
+    "by_severity": { "P0": 0, "P1": 0, "P2": 1, "P3": 5 },
+    "suites": {
+      "t1_finance": "23/23",
+      "t2_lifecycle_attendance": "22/22",
+      "t3_classes_trainers": "18/18",
+      "t4_permissions": "16/17",
+      "t5_storage_backup": "13/13",
+      "t6_visual_sweep": "16/16 (75 screenshots, 14 modules × 5 viewports)",
+      "t7_demo_readiness": "11/11",
+      "t8_module_consistency": "3/3"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-A2-001",
+      "severity": "P2",
+      "status": "confirmed",
+      "title": "Member Portal login screen 'Back to admin dashboard' button loops back to the portal when role=member",
+      "module": "Member Portal (src/pages/Portal.tsx PortalLogin; src/App.tsx AdminShell guard)",
+      "repro_steps": [
+        "1. Open the app as Owner, switch demo role to Member (role pill → Member) — lands on /portal.",
+        "2. Press F5 to refresh. currentMemberId (React state) is lost, so the PortalLogin picker screen is shown; sessionStorage twfm.role stays 'member'.",
+        "3. Click the 'Back to admin dashboard' button at the bottom of the login card.",
+        "4. The app navigates to /overview; AdminShell immediately redirects role=member back to /portal. The user is returned to the same login screen."
+      ],
+      "expected": "Button returns the user to the admin dashboard, as its label promises (it works when role=owner visits /portal).",
+      "actual": "User is bounced back to /portal; role remains 'member'; no route reaches the admin shell until a member is picked and the portal-home 'Exit portal (demo)' button (which calls setRole('owner')) is used.",
+      "evidence": "audit2/results/audit2_t4.json → perm_portal_login_exit_loop = FAIL; trace: 'bounced back to portal=True (AdminShell redirects member→/portal), role after click=member'. Recovery path verified: pick member → portal-home exit → role=owner, url=/overview (perm_portal_exit_restores_owner = PASS).",
+      "recommended_remediation": "In PortalLogin's onExit handler, restore an admin role before navigating (mirror the portal-home exit: setCurrentMemberId(null); setRole('owner'); navigate('/overview')). Add a regression test for role=member → PortalLogin → exit → /overview.",
+      "demo_impact": "A first-time viewer who refreshes inside the portal can hit a dead-end-looking button. Workaround (pick a member, then Exit) exists and the primary CTA works, but the mislabeled button should be fixed before customer demos."
+    },
+    {
+      "id": "F-A2-002",
+      "severity": "P3",
+      "status": "confirmed",
+      "title": "/plans route has no permission guard while its nav item is hidden for Trainer and Receptionist",
+      "module": "Router (src/App.tsx route table) / Plans (src/pages/Plans.tsx) / Sidebar nav",
+      "repro_steps": [
+        "1. Switch demo role to Trainer.",
+        "2. Observe the sidebar: no 'Membership Plans' nav item (nav filters on plans:write).",
+        "3. Type /plans into the address bar and press Enter."
+      ],
+      "expected": "Either the route shows the same Access-restricted state as other unpermitted routes (/payments, /reports, /settings), or the nav item is visible — nav and route should agree.",
+      "actual": "The full Membership Plans page renders for Trainer (and Receptionist) via direct URL. No Require wrapper exists on the /plans route.",
+      "evidence": "audit2/results/audit2_t4.json → perm_trainer_routes PASS with documented note: '/plans has no Require guard — reachable by direct URL for all admin roles; nav item is hidden for Trainer/Receptionist'.",
+      "recommended_remediation": "Align nav and route: add a read-level permission (e.g. plans:view granted to all admin roles) and show the nav item, or wrap the route in <Require perm='plans:write'> to match the nav. Not a security boundary in the demo (roles are client-side), but consistency matters for the permission story.",
+      "demo_impact": "Minimal — no financial or destructive capability is exposed (plans page is read + edit gated by plans:write for writes). Inconsistent gating could be noticed by a technical reviewer."
+    },
+    {
+      "id": "F-A2-003",
+      "severity": "P3",
+      "status": "confirmed_by_code_inspection",
+      "title": "Cancelling a class does not cancel its waitlist bookings (only 'booked' rows flip to 'cancelled')",
+      "module": "Classes (src/pages/Classes.tsx cancelClass)",
+      "repro_steps": [
+        "1. Create a class with capacity 1; book member A (booked) and member B (waitlist).",
+        "2. Open the class detail → 'Cancel class' → confirm.",
+        "3. Inspect bookings for that session in storage."
+      ],
+      "expected": "All non-attended bookings (booked AND waitlist) end with status 'cancelled' on a cancelled class.",
+      "actual": "cancelClass runs: d.bookings.forEach(b => { if (b.sessionId === session.id && b.status === 'booked') b.status = 'cancelled'; }) — waitlist rows remain 'waitlist' on a cancelled class.",
+      "evidence": "Source inspection (Classes.tsx ~line 71). Audit-2 execution exercised booked→cancelled and attended-preserved behavior (t3 cl_cancel_class_cascades_bookings PASS: statuses ['attended']); no waitlist row existed at cancel time in the executed path, so this finding rests on code inspection of the exact cascade line.",
+      "recommended_remediation": "Extend the cascade: if (['booked','waitlist'].includes(b.status)) b.status = 'cancelled'. Add a unit test for cancel-with-waitlist.",
+      "demo_impact": "Edge case; waitlist rows on a cancelled class are cosmetic noise in the detail view."
+    },
+    {
+      "id": "F-A2-004",
+      "severity": "P3",
+      "status": "confirmed",
+      "title": "Refreshing inside the Member Portal returns to the member picker instead of the member's portal home",
+      "module": "Member Portal (currentMemberId kept in React state only)",
+      "repro_steps": [
+        "1. Enter the portal (pick a member).",
+        "2. Press F5 while on the portal home."
+      ],
+      "expected": "The signed-in member's portal home is restored after refresh (role persists, so member identity should too).",
+      "actual": "Role persists (sessionStorage twfm.role='member') and the user stays inside /portal, but currentMemberId resets to null → PortalLogin picker is shown; the member must pick themselves again.",
+      "evidence": "audit2/results/audit2_t4.json → perm_portal_refresh_stays_in_portal PASS with documented behavior: 'currentMemberId is in-memory only — member re-picks after refresh (not a redirect to admin)'.",
+      "recommended_remediation": "Persist currentMemberId in sessionStorage alongside twfm.role (or derive a demo 'signed-in member' key), and restore it on mount.",
+      "demo_impact": "Minor friction: refresh inside the portal re-shows the demo picker. Arguably acceptable for a demo sign-in metaphor, but persistence would feel more product-like."
+    },
+    {
+      "id": "F-A2-005",
+      "severity": "P3",
+      "status": "confirmed",
+      "title": "Settings → Business profile 'Time zone' is display metadata only; all date logic uses the browser clock",
+      "module": "Settings (src/pages/Settings.tsx) / src/lib/business.ts todayISO()",
+      "repro_steps": [
+        "1. Open Settings → Business Profile → note Time zone (e.g. Asia/Karachi).",
+        "2. Change the machine/browser clock or reason about a gym in another timezone.",
+        "3. Expiring/overdue/today computations still follow the browser's local date."
+      ],
+      "expected": "Either the selected time zone influences 'today' calculations, or the field is clearly labeled as display-only.",
+      "actual": "settings.timeZone is referenced only as a profile/display field; todayISO() reads the browser clock. Changing the setting has no effect on expiry, overdue, or 'today' logic.",
+      "evidence": "audit2/results/audit2_lifecycle.json → lc_timezone_setting_present PASS: \"timeZone setting visible='YYYY-MM-DD'; note: date logic (todayISO) uses the BROWSER clock — settings.timeZone is display metadata only (verified by code inspection: no other usage)\".",
+      "recommended_remediation": "Wire timezone into date math (e.g. compute 'today' in the configured IANA zone) or rename/annotate the field as 'Display time zone'. Document in the demo script either way.",
+      "demo_impact": "Only surfaces if a reviewer changes the time zone expecting different expiry behavior — unlikely but misleading when it happens."
+    },
+    {
+      "id": "F-A2-006",
+      "severity": "P3",
+      "status": "confirmed",
+      "title": "localStorage quota failure is silent to the user: Save shows 'Saved' while the write only logs to console",
+      "module": "Storage adapter (src/lib/storage.ts) / Settings save flow",
+      "repro_steps": [
+        "1. (Test-injected) Override Storage.prototype.setItem to throw QuotaExceededError for 'twfm.db'.",
+        "2. Settings → change gym name → Save Profile.",
+        "3. Observe UI: button shows success; console logs '[TWFM] Failed to write storage (quota?): …'.",
+        "4. Refresh: the value reverts to the last successfully stored state."
+      ],
+      "expected": "A visible warning that the change could not be persisted (toast/banner) when the write fails.",
+      "actual": "Write failure is caught and logged to console only; the in-memory state updates and the UI reports success. Data written after the failure is lost on refresh without user notification.",
+      "evidence": "audit2/results/audit2_t5.json → sto_quota_failure_graceful_recovery PASS: 'app stayed alive=True; console logged quota error=True; in-memory UI value=Quota Test Gym; after adapter recovery+refresh value reverted to last-good=True'. The check validates graceful degradation; the missing user-facing notice is the finding.",
+      "recommended_remediation": "Propagate adapter write failures to the store (toast error 'Couldn't save to browser storage — export a backup and free space'), and avoid showing the 'Saved' affordance when persistence failed. In production this is superseded by a server-side database.",
+      "demo_impact": "Near-zero during normal demos (≈1 MB of a 4.5 MB budget used by the seed). Matters for long editing sessions or huge restores."
+    }
+  ],
+  "verified_no_finding": [
+    "Financial allocation: Σ(payment received per invoice) == invoice.amountPaid across all 133 non-void invoices; zero over-allocation; revenue counts collected payments only (₨1,990,312 all-time, ₨243,754 this month); member outstanding Σ == invoice outstanding ₨162,950; all Overview/Payments/Expenses/Reports KPIs equal independent recomputation (t1 23/23).",
+    "Payment flows: multi-payment partial→paid, reversal (paid→pending) with allocation recompute + persistence, over-pay blocked with exact remaining-balance message, edit-payment recompute + audit entry, standalone payment with no invoice side effects (t1).",
+    "Lifecycle: create → sub+invoice only (no premature revenue), renewal generation chaining renewedFromId (2 generations), renewal-after-expiry reactivation, plan change via renewal, freeze blocks check-in + unfreeze extends expiry by freeze duration, expiring-today allows access, expired-yesterday blocked, delete-member preserves invoices/payments (t2).",
+    "Attendance: valid manual check-in, duplicate open-visit rejected, unknown member ID rejected, expired & frozen blocked with exact business messages, in-gym count equals records across refresh, duration recorded on checkout, station + Analytics figures equal records, Trainer role can check in (t2).",
+    "Classes/PT: capacity enforcement + waitlist, auto-promotion when a seat frees (booking removal), mark-attended, class-cancel cascade (booked→cancelled, attended preserved), Mon–Sun week boundaries (Sunday included, next Monday excluded), archived class excluded from calendar and counts, weekly header equals independent recomputation, PT trainer-conflict blocked with exact toast (t3).",
+    "Permissions: full five-role matrix — nav filtering, direct-route guards (PermissionDenied), CRUD gating (add member / delete / record payment), Owner-only settings danger section, Member role redirects to portal everywhere, portal login lists only portalAccess members, ?as= deep link works and strips the param, role persists across refresh and deep links (t4, 16/17).",
+    "Storage/backup: successive writes persist, export produces a valid 1,077,614-byte v1 backup, valid restore round-trips byte-identical data, invalid JSON / version-99 / missing collection / orphan references all rejected with exact messages AND data unchanged, malformed record tolerated without crash, unsupported version and truncated JSON recover to canonical seed, quota failure degrades gracefully, Reset demo restores seed (t5).",
+    "Visual/UX: zero horizontal overflow across 14 modules × 390/430/768/1024/1440; mobile bottom-nav visible ≤720px with 49px touch targets; hamburger drawer opens/navigates/auto-closes; modal fits 390×844 with 6 field errors on empty submit; empty search state renders; notification panel opens; bottom-nav hidden ≥768 with sidebar present; route-fade transition hook present; zero console errors across all 70 page loads (t6).",
+    "Demo readiness: dashboard heading + 8 KPI cards (all with explanatory footnotes) + 16 chart surfaces + quick actions; 14 nav links with badge counts; believable data (68 real-looking names, 113 scheduled classes, 54 expenses, 28 assets, 17 open invoices, 100% attendance within 120 days); zero TODO/FIXME/undefined/NaN/placeholder markers across 12 modules; end-to-end 'record payment against an invoice' workflow completes from search to persisted allocation; demo transparency (DEMO banner, DEMO role tag, portal 'Demo sign-in' copy); portal home shows membership/visits/bookings/PT/payments; Reports exposes 10 report tabs with range context; Settings exposes 5 labeled sections (t7).",
+    "Equipment & Plans KPIs equal independent recomputation: 28 assets / 23 in service / 13 maintenance-due / ₨5,723,000 value; 8 active plans / 57 active subscriptions / 60 renewals tracked (t8)."
+  ],
+  "production_requirements_not_defects": [
+    "Server-side authentication and authorization: demo roles are client-side state (sessionStorage) and are explicitly labeled 'not authentication' in the UI — they shape the demo experience only.",
+    "Cloud database replacing localStorage (the storage adapter is already isolated for swap-in), including server-side quota/error handling and sync.",
+    "Persisted session identity for the Member Portal (real login), not demo member picking.",
+    "Timezone-aware business-date computation if multi-region operation is required (see F-A2-005).",
+    "Payment gateway integration, invoice numbering under concurrency, tax/receipts compliance for the target market.",
+    "Operational hardening: backups off-device, monitoring, rate limiting, data-protection compliance (personal data of members)."
+  ],
+  "raw_results": [
+    "audit2/results/audit2_finance.json",
+    "audit2/results/audit2_lifecycle.json",
+    "audit2/results/audit2_t3.json",
+    "audit2/results/audit2_t4.json",
+    "audit2/results/audit2_t5.json",
+    "audit2/results/audit2_t6.json",
+    "audit2/results/audit2_t7.json",
+    "audit2/results/audit2_t8.json"
+  ]
+}

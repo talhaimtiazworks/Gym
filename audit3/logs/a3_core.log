@@ -1,0 +1,23 @@
+[PASS] a3_seed_pristine_baseline: members=68 payments=250 tz=Asia/Karachi today=2026-12-15
+[PASS] a3_member_create: members=69 memberId=TW-0169 subs=1
+[PASS] a3_membership_purchase_dates: start=2026-12-15 end=2027-01-14 status=active (today=2026-12-15)
+[PASS] a3_member_edit: persisted_phone=+92 300 1112233
+[PASS] a3_membership_renewal: new=1 old_preserved=True start=2027-01-15 end=2027-02-14 expected=2027-02-14
+[PASS] a3_freeze_membership: window=2026-12-15→2026-12-18 ui_frozen=True
+[PASS] a3_frozen_checkin_blocked: flash='Check-in rejected\n\nMembership is frozen. Unfreeze before check-in.' attendance_rows=0
+[PASS] a3_unfreeze_extends_expiry: endDate=2027-02-17 expected=2027-02-17 freeze_cleared=True
+[PASS] a3_payment_partial: amountPaid 0→14000 (+14000) status=partial payments 250→251
+[PASS] a3_payment_overpay_rejected: modal_open=True error_shown=True amountPaid_unchanged=True payments_unchanged=True
+[PASS] a3_payment_full_allocation: amountPaid=28000/28000 status=paid oracle_received=28000
+[PASS] a3_attendance_manual_checkin: flash='Welcome aboard!\n\nOmar Siddiqui · checked in at 07:18 PM (manual)' rows 1068→1069 new_row_method=manual
+[PASS] a3_qr_code_generated: present=True src_head='data:image/png;base64,iV'
+[PASS] a3_attendance_unknown_id: flash='Unknown member\n\nNo member matches “TW-9999”. Check the member ID and t' rows_unchanged=True
+[PASS] a3_expiry_state_visible: member=TW-0101 endDate 2027-01-02→2026-12-10 oracle=expired ui_expired=True
+[PASS] a3_attendance_expired_blocked: flash='Check-in rejected\n\nMembership expired on 2026-12-10. Renew to allow check-in.' rows_unchanged=True
+[PASS] a3_backup_export: has_members=True has_settings=True members=69
+[PASS] a3_member_delete: members=68 custom_gone=True
+[PASS] a3_backup_restore_roundtrip: members=69 custom_back=True
+[PASS] a3_demo_reset_restores_seed: members=68 ids_match=True invoices_match=True payments 250==250 tz=Asia/Karachi
+[PASS] a3_console_errors_zero: errors=[]
+
+==== 21/21 checks passed ====

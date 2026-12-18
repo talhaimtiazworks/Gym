@@ -1,0 +1,26 @@
+[PASS] fin_allocation_invariant: all 134 non-void invoices: Σreceived == amountPaid; violations=[]
+[PASS] fin_no_over_allocation: over-allocated invoices=[]
+[PASS] fin_revenue_collected_only: all-time paid=₨2,068,629; this-month paid=₨249,344; pending+failed excluded=₨8,100 (3 pending, 0 failed)
+[PASS] fin_default_range_books: range 2026-09-01..2026-12-15: revenue=₨746,705 expenses=₨682,300 net=₨64,405 margin=9%
+[PASS] fin_member_outstanding_computable: Σ member outstanding=₨200,900 == invoice outstanding=₨200,900; top=[('mem_005', '₨28,000'), ('mem_007', '₨28,000'), ('mem_013', '₨28,000')]
+[PASS] ui_overview_kpis_match_records: UI total=68/68 active=49/49 expiring=8/8 revenue=₨249,344/₨249,344 outstanding=₨200,900/₨200,900
+[PASS] ui_payments_kpis_match_records: collected=₨249,344/₨249,344 outstanding=₨200,900/₨200,900 overdue=19/19 riskFoot='₨199,200 at risk' expectedRisk=₨199,200
+[PASS] ui_open_invoices_present: open invoice rows visible=12 (db open=20)
+[PASS] ui_expenses_month_match: UI=₨153,700 records=₨153,700
+[PASS] ui_reports_revenue_total: UI Collected=₨746,705 independent=₨746,705 range=2026-09-01..2026-12-15
+[PASS] ui_reports_expenses_total: UI=₨682,300 independent=₨682,300
+[PASS] ui_reports_profitability_consistent: UI rev=₨746,705 exp=₨682,300 net=₨64,405 margin=9% | independent rev=₨746,705 exp=₨682,300 net=₨64,405
+[PASS] ui_reports_outstanding: UI total=₨200,900/₨200,900 open=20/20
+[PASS] ui_reports_attendance: UI=1060 independent=1060
+[PASS] ui_reports_growth: UI=68 db=68
+[FAIL] flow_multi_payment_partial_then_paid: 
+[PASS] flow_multi_payment_partial_then_paid: step1 partial ₨11,200 (persisted after refresh=True); step2 paid total=₨28,000/₨28,000 linked=2
+[PASS] flow_reversal_drops_allocation: after AUD2-P1→pending: amountPaid=₨16,800 expected=₨16,800 status=partial; standalone payment stored=True
+[PASS] flow_reversal_persists_refresh: after reload amountPaid=₨16,800
+[PASS] flow_overpay_blocked_state_intact: error="Payment exceeds this invoice's remaining balance — ₨11,200 still due." payments unchanged=True amountPaid=₨16,800
+[PASS] flow_edit_payment_recomputes_invoice: P2 edited to ₨17,300; invoice amountPaid=₨17,300 expected=₨17,300 auditEntries=1
+[PASS] flow_kpi_outstanding_tracks_records: KPI=₨183,600 recomputed from mutated records=₨183,600 (was ₨200,900)
+[PASS] flow_no_invoice_payment_no_side_effects: invoices byte-identical after standalone payment
+[PASS] fin_console_errors_zero: 0 errors: []
+
+==== 23/23 checks passed ====
